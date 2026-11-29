@@ -5,6 +5,8 @@ const form = document.querySelector('#plan-form');
 const results = document.querySelector('#results');
 const error = document.querySelector('#error');
 const empty = document.querySelector('#empty');
+const laterFields = document.querySelector('#later-fields');
+const includeLater = form.elements.includeLater;
 let inputMode = 'own_inputs';
 let started = false;
 form.addEventListener('input', () => {
@@ -30,14 +32,24 @@ function setInitialDates() {
 }
 setInitialDates();
 
+function syncLaterOption() {
+  laterFields.hidden = !includeLater.checked;
+  laterFields.disabled = !includeLater.checked;
+}
+includeLater.addEventListener('change', syncLaterOption);
+window.addEventListener('pageshow', syncLaterOption);
+syncLaterOption();
+
 form.addEventListener('submit', event => {
   event.preventDefault();
   error.textContent = '';
   try {
     const data = Object.fromEntries(new FormData(form));
+    const plans = [['car','Car trips'], ['truck','Rental truck']];
+    if (includeLater.checked) plans.push(['later','Move later']);
     const comparison = calculate({
       ...data,
-      options: [['car','Car trips'], ['truck','Rental truck'], ['later','Move later']].map(([key, name]) => ({
+      options: plans.map(([key, name]) => ({
         name, finish: data[key + 'Date'], transport: data[key + 'Transport'], other: data[key + 'Other'], rentOverride: data[key + 'Rent']
       }))
     });
@@ -47,12 +59,12 @@ form.addEventListener('submit', event => {
     const nextCost = Math.min(...comparison.options.map(option => option.totalCents).filter(cost => cost > comparison.best));
     const difference = Number.isFinite(nextCost)
       ? 'The next higher estimate is ' + cash(nextCost - comparison.best) + ' more.'
-      : 'All three estimates have the same total.';
+      : 'All estimates have the same total.';
     document.querySelector('#result-content').innerHTML = `
       <h2 id="result-title" class="heading-4">${heading}</h2>
       <p><strong>${difference}</strong></p>
       <p>Additional costs from ${dateLabel(data.today)} through each completed exit, under your entered billing and notice terms.</p>
-      <div class="result-grid">${comparison.options.map(option => `
+      <div class="result-grid${includeLater.checked ? '' : ' two-options'}">${comparison.options.map(option => `
         <article class="result-card ${option.totalCents === comparison.best ? 'winner' : ''}">
           <h3 class="title-1">${option.name}</h3><p class="total">${cash(option.totalCents)}</p>
           <div class="bar-track" aria-hidden="true"><div class="bar" style="width:${option.totalCents / max * 100}%"></div></div>
@@ -77,7 +89,14 @@ form.addEventListener('submit', event => {
 });
 
 form.addEventListener('input', hideResults);
-form.addEventListener('reset', () => { hideResults(); setTimeout(setInitialDates, 0); });
+form.addEventListener('reset', () => {
+  hideResults();
+  inputMode = 'own_inputs';
+  setTimeout(() => {
+    setInitialDates();
+    syncLaterOption();
+  }, 0);
+});
 // Name the first field that needs attention beside the submit button.
 form.addEventListener('invalid', event => {
   const field = event.target;
@@ -86,7 +105,7 @@ form.addEventListener('invalid', event => {
   field.setAttribute('aria-invalid', 'true');
   if (field !== form.querySelector('input:invalid')) return;
   const label = field.type === 'checkbox' ? 'the billing confirmation' : field.closest('label').firstChild.textContent.trim();
-  const group = field.closest('fieldset').querySelector('legend').textContent;
+  const group = field.closest('.panel').querySelector('legend').textContent;
   error.textContent = 'Check ' + label + ' under ' + group + '.';
 }, true);
 document.querySelector('#print').addEventListener('click', () => { track('result_print', inputMode); window.print(); });
@@ -100,5 +119,7 @@ document.querySelector('#example').addEventListener('click', () => {
   };
   for (const [name, value] of Object.entries(values)) form.elements[name].value = value;
   form.elements.fullMonth.checked = true;
+  includeLater.checked = true;
+  syncLaterOption();
   form.requestSubmit();
 });

@@ -11,7 +11,7 @@ npm test
 npm run build
 ```
 
-Serve `dist` with a static HTTP server to preview. The main calculator compares car trips, a rental truck and a later move. Complete every transport plan, including the eventual cost of the later move. The next unpaid billing date and notice period determine estimated extra rent. A confirmed additional-rent override replaces that estimate for an individual plan. The method page documents limitations.
+Serve `dist` with a static HTTP server to preview. The main calculator compares car trips and a rental truck. To include a later move, turn on that option and enter its eventual moving cost. The next unpaid billing date and notice period determine estimated extra rent. A confirmed additional-rent override replaces that estimate for an individual plan. The method page documents limitations.
 
 ## Scheduled work
 

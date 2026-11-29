@@ -78,8 +78,9 @@ legend{float:left;width:100%;margin-bottom:var(--s300)}
 legend+*{clear:both}
 .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s300)}
 .option-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s300)}
-.option-grid .panel>label,.option-grid details{margin-top:var(--s300)}
+.option-grid .panel>label,.option-grid details,.later-fields>label{margin-top:var(--s300)}
 .option-grid .panel>legend+label{margin-top:0}
+.later-fields{border:0;min-width:0}
 label{display:flex;flex-direction:column;gap:var(--s75);font-size:14px;line-height:20px;font-weight:600}
 label span{font-weight:400;color:var(--muted)}
 input{width:100%;min-width:0;min-height:48px;padding:var(--s75) var(--s100);border:1px solid var(--field);border-radius:8px;background:var(--paper);color:var(--ink);font-size:16px;line-height:24px}
@@ -102,6 +103,7 @@ details label{margin-top:var(--s200)}
 .results{border:2px solid var(--green);padding:var(--s200)}
 .results h2,.results h3,.results>div>p,.checklist{margin:var(--s100) var(--s75)}
 .result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s200);margin-block:var(--s300)}
+.result-grid:where(.two-options){grid-template-columns:repeat(2,minmax(0,1fr))}
 .result-card{border:1px solid var(--line);border-radius:8px;padding:var(--s200);display:grid;gap:var(--s100);align-content:start}
 .result-card.winner{background:var(--mint);border-color:var(--green)}
 .results .result-card h3,.results .result-card p{margin:0}
