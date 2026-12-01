@@ -59,12 +59,14 @@ test('the form compares two plans by default and adds the later plan only when s
   form.requestSubmit();
   assert.equal(results.hidden, false);
   assert.match(result.innerHTML, /All estimates have the same total/);
+  assert.match(result.innerHTML, /ties the cheapest alternative when truck transport and help cost <strong>\$50\.00/);
   assert.equal((result.innerHTML.match(/<article/g) ?? []).length, 2);
 
   example.dispatch('click');
   assert.equal(later.hidden, false);
   assert.equal(later.disabled, false);
   assert.match(result.innerHTML, /Move later<\/h3><p class="total">\$338\.00/);
+  assert.match(result.innerHTML, /ties the cheapest alternative when truck transport and help cost <strong>\$193\.00/);
   assert.deepEqual(events.at(-1), ['comparison_complete', 'example']);
 
   includeLater.checked = false;
@@ -76,6 +78,18 @@ test('the form compares two plans by default and adds the later plan only when s
   includeLater.checked = true;
   includeLater.dispatch('change');
   assert.equal(fields.laterTransport.value, '48');
+
+  fields.laterRent.value = '0';
+  fields.truckRent.value = '10';
+  fields.truckOther.value = '8';
+  form.requestSubmit();
+  assert.match(result.innerHTML, /ties the cheapest alternative when truck transport and help cost <strong>\$30\.00/);
+  fields.truckOther.value = '38';
+  form.requestSubmit();
+  assert.match(result.innerHTML, /ties the cheapest alternative when truck transport and help cost <strong>\$0\.00/);
+  fields.truckOther.value = '39';
+  form.requestSubmit();
+  assert.match(result.innerHTML, /charges already exceed the cheapest alternative by \$1\.00/);
 
   form.dispatch('reset');
   includeLater.checked = false;
