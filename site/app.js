@@ -118,7 +118,8 @@ form.addEventListener('invalid', event => {
   error.textContent = 'Check ' + label + ' under ' + group + '.';
 }, true);
 document.querySelector('#print').addEventListener('click', () => { track('result_print', inputMode); window.print(); });
-document.querySelector('#example').addEventListener('click', () => {
+const example = document.querySelector('#example');
+example.addEventListener('click', () => {
   inputMode = 'example';
   const values = {
     today:'2026-11-25', renewal:'2026-12-01', billingDay:'', monthly:'145', noticeDays:'0', noticeDate:'2026-11-25',
@@ -132,3 +133,8 @@ document.querySelector('#example').addEventListener('click', () => {
   syncLaterOption();
   form.requestSubmit();
 });
+
+// Keep native form submission disabled until the local handler is in place.
+document.querySelector('#compare').disabled = false;
+example.disabled = false;
+document.querySelector('#planner-loading').hidden = true;

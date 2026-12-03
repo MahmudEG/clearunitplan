@@ -26,4 +26,9 @@ test('build emits linked pages, sitemap and canonical domain without ad placehol
   }
   assert.equal((await readFile('dist/CNAME','utf8')).trim(), 'clearunitplan.com');
   assert.equal((await readFile('dist/sitemap.xml','utf8')).match(/<loc>/g).length, 13);
+  const homepage = await readFile('dist/index.html', 'utf8');
+  assert.deepEqual(homepage.match(/<button\b[^>]*type="submit"[^>]*>/g), [
+    '<button class="button button-md" type="submit" id="compare" autocomplete="off" disabled>'
+  ]);
+  assert.match(homepage, /<p id="planner-loading"[^>]*>/);
 });

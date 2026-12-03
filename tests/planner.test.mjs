@@ -35,9 +35,12 @@ test('the form compares two plans by default and adds the later plan only when s
   const result = {};
   const results = {focus() {}};
   const example = target();
+  const compare = {disabled:true};
+  const loading = {hidden:false};
   const events = [];
   const elements = {'#plan-form':form, '#later-fields':later, '#result-content':result,
-    '#results':results, '#empty':{}, '#error':{}, '#print':target(), '#example':example};
+    '#results':results, '#empty':{}, '#error':{}, '#print':target(), '#example':example,
+    '#compare':compare, '#planner-loading':loading};
   const timers = [];
   runInNewContext(source, {
     calculate, track(...args) { events.push(args); }, window:target(),
@@ -50,6 +53,9 @@ test('the form compares two plans by default and adds the later plan only when s
     },
     setTimeout(callback) { timers.push(callback); }
   });
+  assert.equal(compare.disabled, false);
+  assert.equal(example.disabled, false);
+  assert.equal(loading.hidden, true);
 
   const ownInputs = {today:'2026-11-25', noticeDate:'2026-11-25', renewal:'2026-12-01', monthly:'145', noticeDays:'0',
     carDate:'2026-11-27', carTransport:'50', carOther:'0', truckDate:'2026-11-28', truckTransport:'50', truckOther:'0'};
