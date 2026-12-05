@@ -157,6 +157,7 @@ details label{margin-top:var(--s200)}
 .article td,.article th{text-align:left;padding:var(--s100) var(--s75)}
 .article tbody tr:nth-child(odd){background:var(--soft)}
 .article .sources{font-size:14px;line-height:20px;overflow-wrap:anywhere}
+.article blockquote.callout{margin-block:var(--s200)}
 .article .callout{background:var(--soft);padding:var(--s300);border-radius:12px}
 .article .button{font-weight:600}
 .article .related{margin-top:var(--s400)}

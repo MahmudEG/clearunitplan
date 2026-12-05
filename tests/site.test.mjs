@@ -3,12 +3,15 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFile, readdir, stat} from 'node:fs/promises';
 import {resolve, dirname} from 'node:path';
+import {readPosts} from '../scripts/blog.mjs';
 
 test('build emits linked pages, sitemap and canonical domain without ad placeholders', async () => {
   execFileSync(process.execPath, ['scripts/build.mjs']);
+  const posts = (await readPosts('content/posts')).length;
+  const blogCount = posts ? posts + 1 : 0;
   const files = await readdir('dist', {recursive:true});
   const htmlFiles = files.filter(file => file.endsWith('.html'));
-  assert.equal(htmlFiles.length, 15);
+  assert.equal(htmlFiles.length, 15 + blogCount);
   for (const file of htmlFiles) {
     const html = await readFile(resolve('dist',file),'utf8');
     assert.ok(html.includes('<html lang='));
@@ -25,7 +28,7 @@ test('build emits linked pages, sitemap and canonical domain without ad placehol
     }
   }
   assert.equal((await readFile('dist/CNAME','utf8')).trim(), 'clearunitplan.com');
-  assert.equal((await readFile('dist/sitemap.xml','utf8')).match(/<loc>/g).length, 14);
+  assert.equal((await readFile('dist/sitemap.xml','utf8')).match(/<loc>/g).length, 14 + blogCount);
   const homepage = await readFile('dist/index.html', 'utf8');
   assert.deepEqual(homepage.match(/<button\b[^>]*type="submit"[^>]*>/g), [
     '<button class="button button-md" type="submit" id="compare" autocomplete="off" disabled>'
@@ -51,4 +54,22 @@ test('the committed site shows no provider and no paid link', async () => {
   execFileSync(process.execPath, ['scripts/build.mjs']);
   const html = await readFile('dist/find-services/index.html', 'utf8');
   assert.ok(!/data-referral|rel="sponsored|<!--referrals|Neighbor|Penske/.test(html));
+});
+
+test('a published post gets a page, menu link, sitemap date and structured data', async () => {
+  try {
+    execFileSync(process.execPath, ['scripts/build.mjs'], {env:{...process.env, BLOG_DIR:'tests/fixtures/posts', BLOG_DRAFTS:''}});
+    const read = file => readFile(resolve('dist', file), 'utf8');
+    assert.match(await read('index.html'), /href="\.\/blog\/">Blog</);
+    assert.match(await read('guides/index.html'), /href="\/blog\/">Blog</);
+    assert.match(await read('blog/index.html'), /First test post/);
+    const html = await read('blog/first-test-post/index.html');
+    assert.match(html, /"@type":"BlogPosting"/);
+    assert.match(html, /<time datetime="2026-12-01">December 1, 2026<\/time>/);
+    assert.match(await read('sitemap.xml'), /blog\/first-test-post\/<\/loc><lastmod>2026-12-01<\/lastmod>/);
+    await assert.rejects(stat('dist/blog/hidden-draft'));
+  } finally {
+    // Leave dist as the real site.
+    execFileSync(process.execPath, ['scripts/build.mjs']);
+  }
 });
