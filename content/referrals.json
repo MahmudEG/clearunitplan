@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "hostConfirmed": null,
+  "providers": [
+    {"id": "neighbor", "name": "Neighbor", "category": "cheaper-storage", "status": "research", "url": null, "summary": null, "termsUrl": null, "approvedOn": null, "residenceAcceptedOn": null, "payoutVerifiedOn": null},
+    {"id": "storage-com", "name": "Storage.com", "category": "cheaper-storage", "status": "research", "url": null, "summary": null, "termsUrl": null, "approvedOn": null, "residenceAcceptedOn": null, "payoutVerifiedOn": null},
+    {"id": "1800gotjunk", "name": "1-800-GOT-JUNK?", "category": "junk-removal", "status": "research", "url": null, "summary": null, "termsUrl": null, "approvedOn": null, "residenceAcceptedOn": null, "payoutVerifiedOn": null},
+    {"id": "loadup", "name": "LoadUp", "category": "junk-removal", "status": "research", "url": null, "summary": null, "termsUrl": null, "approvedOn": null, "residenceAcceptedOn": null, "payoutVerifiedOn": null},
+    {"id": "hireahelper", "name": "HireAHelper", "category": "moving-help", "status": "research", "url": null, "summary": null, "termsUrl": null, "approvedOn": null, "residenceAcceptedOn": null, "payoutVerifiedOn": null},
+    {"id": "penske", "name": "Penske Truck Rental", "category": "truck-rental", "status": "research", "url": null, "summary": null, "termsUrl": null, "approvedOn": null, "residenceAcceptedOn": null, "payoutVerifiedOn": null},
+    {"id": "u-pack", "name": "U-Pack", "category": "containers", "status": "research", "url": null, "summary": null, "termsUrl": null, "approvedOn": null, "residenceAcceptedOn": null, "payoutVerifiedOn": null},
+    {"id": "budget-truck", "name": "Budget Truck Rental", "category": "truck-rental", "status": "ineligible", "url": null, "summary": null, "termsUrl": null, "approvedOn": null, "residenceAcceptedOn": null, "payoutVerifiedOn": null}
+  ]
+}

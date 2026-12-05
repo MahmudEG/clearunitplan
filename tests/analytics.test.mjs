@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 
-const source = readFileSync(new URL('../site/analytics.js', import.meta.url), 'utf8').replace('export function track', 'function track');
+const source = readFileSync(new URL('../site/analytics.js', import.meta.url), 'utf8').replaceAll('export function', 'function');
 function browser(choice) {
   const saved = new Map(choice ? [['cup-analytics-consent-v1', choice]] : []);
   const scripts = [];
@@ -81,4 +81,15 @@ test('withdrawing consent stops custom events and reloads to stop the active tag
   const count=b.context.window.dataLayer.length;
   b.context.track('calculator_start');
   assert.equal(b.context.window.dataLayer.length,count);
+});
+test('referral clicks need consent and carry only provider and category ids', () => {
+  const off=browser();
+  off.context.trackReferral('sample','junk-removal');
+  assert.equal(off.context.window.dataLayer,undefined);
+  const b=browser('allow');
+  const events=()=>b.context.window.dataLayer.map(args=>Array.from(args)).filter(item=>item[1]==='referral_click');
+  b.context.trackReferral('https://example.com/?zip=1','junk-removal');
+  assert.equal(events().length,0);
+  b.context.trackReferral('sample','junk-removal');
+  assert.deepEqual(Object.keys(events()[0][2]),['send_to','provider_id','provider_category']);
 });
