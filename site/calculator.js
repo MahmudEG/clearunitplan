@@ -45,6 +45,8 @@ export function calculate(input) {
     throw new Error('The regular billing day must match the next unpaid renewal after adjusting for a short month.');
   }
   const earliestRelease = new Date(noticeDate.getTime() + noticeDays * DAY);
+  const finishBy = new Date(renewal.getTime() - DAY);
+  const noticeBy = new Date(finishBy.getTime() - noticeDays * DAY);
   const horizon = new Date(today.getTime() + 730 * DAY);
   const options = input.options.map(option => {
     const finish = readDate(option.finish);
@@ -68,5 +70,12 @@ export function calculate(input) {
   });
   if (options.length < 2) throw new Error('Compare at least two moving plans.');
   const best = Math.min(...options.map(option => option.totalCents));
-  return {options, best, winners: options.filter(option => option.totalCents === best).map(option => option.name)};
+  return {
+    options, best, winners: options.filter(option => option.totalCents === best).map(option => option.name),
+    beforeRenewal: {
+      finishBy: finishBy.toISOString().slice(0, 10),
+      noticeBy: noticeBy.toISOString().slice(0, 10),
+      noticeTooLate: noticeDate > noticeBy
+    }
+  };
 }

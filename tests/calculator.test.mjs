@@ -20,10 +20,15 @@ test('the renewal date itself counts as a full new bill', () => {
 });
 test('notice can extend charges even when moving finishes first', () => {
   const input = base(); input.noticeDays = '7';
-  const truck = calculate(input).options[1];
+  const result = calculate(input);
+  const truck = result.options[1];
   assert.equal(truck.release, '2026-12-02');
   assert.equal(truck.rentCents, 14500);
   assert.equal(truck.noticeExtended, true);
+  assert.deepEqual(result.beforeRenewal, {finishBy:'2026-11-30', noticeBy:'2026-11-23', noticeTooLate:true});
+  const onDeadline = calculate({...input, noticeDate:'2026-11-23'});
+  assert.equal(onDeadline.beforeRenewal.noticeTooLate, false);
+  assert.equal(onDeadline.options[1].rentCents, 0);
 });
 test('confirmed rent replaces the default including a zero override', () => {
   const input = base(); input.options[0].rentOverride = '10.50'; input.options[2].rentOverride = '0';

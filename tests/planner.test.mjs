@@ -65,6 +65,7 @@ test('the form compares two plans by default and adds the later plan only when s
   form.requestSubmit();
   assert.equal(results.hidden, false);
   assert.match(result.innerHTML, /All estimates have the same total/);
+  assert.match(result.innerHTML, /give notice by <strong>Nov 30, 2026<\/strong> and finish moving by <strong>Nov 30, 2026<\/strong>/);
   assert.match(result.innerHTML, /ties the cheapest alternative when truck transport and help cost <strong>\$50\.00/);
   assert.equal((result.innerHTML.match(/<article/g) ?? []).length, 2);
 

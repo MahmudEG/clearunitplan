@@ -1,4 +1,4 @@
-import {calculate} from './calculator.js?v=20261127-billing-day';
+import {calculate} from './calculator.js?v=20261205-deadlines';
 import {track} from './analytics.js?v=20261125-settings1';
 
 const form = document.querySelector('#plan-form');
@@ -66,6 +66,7 @@ form.addEventListener('submit', event => {
     const truckQuoteNote = truckBreakEven < 0
       ? `The truck plan’s rent and other exit charges already exceed the cheapest alternative by ${cash(-truckBreakEven)}, even with free transport and help.`
       : `The truck plan ties the cheapest alternative when truck transport and help cost <strong>${cash(truckBreakEven)}</strong>.`;
+    const {finishBy, noticeBy, noticeTooLate} = comparison.beforeRenewal;
     document.querySelector('#result-content').innerHTML = `
       <h2 id="result-title" class="heading-4">${heading}</h2>
       <p><strong>${difference}</strong></p>
@@ -85,6 +86,9 @@ form.addEventListener('submit', event => {
       <h3 class="title-1">If your truck quote changes</h3>
       <p>${truckQuoteNote}</p>
       <p class="small">This assumes the same finish dates, rent and exit charges. Use the <a href="/resources/truck-cost-worksheet/">truck-cost worksheet</a> to check the full quote.</p>
+      <h3 class="title-1">Deadlines before your next bill</h3>
+      <p>Under the full-month estimate, give notice by <strong>${dateLabel(noticeBy)}</strong> and finish moving by <strong>${dateLabel(finishBy)}</strong> to avoid the ${dateLabel(data.renewal)} renewal charge.</p>
+      ${noticeTooLate ? '<p class="small">Your entered notice date is after this deadline. Under the estimate, moving earlier alone cannot avoid the next charge.</p>' : ''}
       <h3 class="title-1">Before you commit</h3><ul class="checklist"><li>Use the <a href="/resources/facility-message/">facility message template</a> to confirm that notice given on ${dateLabel(data.noticeDate)} is accepted and ask for the final bill in writing.</li><li>Book the transport and help needed to finish your chosen plan on time.</li><li>Use the <a href="/resources/move-out-checklist/">move-out checklist</a> to empty the unit and confirm account closure.</li></ul>
       <p class="small">A full extra month is counted on a renewal date. Deposits, overdue balances, refunds larger than extra rent, future rate changes and unentered charges require a separate adjustment. Verify your final amount with the facility.</p>`;
     results.hidden = false;
