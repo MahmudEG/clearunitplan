@@ -89,18 +89,18 @@ export async function readPosts(folder, {drafts = false} = {}) {
 // Page entries for the site build. With no posts there is no blog section at all.
 export function blogPages(posts) {
   if (!posts.length) return [];
-  const entry = post => `<h2><a href="/blog/${post.slug}/">${escape(post.title)}</a></h2><p class="body-4 muted">${longDate(post.date)}</p><p>${escape(post.description)}</p>`;
+  const entry = post => `<article class="post-card"><p class="body-5 muted"><time datetime="${post.date}">${longDate(post.date)}</time></p><h2><a href="/blog/${post.slug}/">${escape(post.title)}</a></h2><p>${escape(post.description)}</p></article>`;
   const index = {
     path:'blog', title:'Storage move-out blog', label:'Blog',
     description:'Posts about emptying a storage unit, moving costs and rental deadlines.',
-    body:posts.map(entry).join(''), draft:posts.every(post => post.draft)
+    body:`<div class="post-list">${posts.map(entry).join('')}</div>`, draft:posts.every(post => post.draft)
   };
   return [index, ...posts.map(post => {
     const updated = post.updated ? ` · Updated <time datetime="${post.updated}">${longDate(post.updated)}</time>` : '';
     return {
       path:`blog/${post.slug}`, title:post.title, label:'Blog', description:post.description,
       draft:post.draft, lastmod:post.updated || post.date,
-      body:`<p class="body-4 muted">By ${escape(post.author)} · <time datetime="${post.date}">${longDate(post.date)}</time>${updated}</p>${post.body}<p><a class="button button-md" href="/#planner">Compare your dates and costs</a></p>`,
+      body:`<p class="body-4 muted">By ${escape(post.author)} · <time datetime="${post.date}">${longDate(post.date)}</time>${updated}</p>${post.body}<aside class="cta-card"><h2>Check your own dates</h2><p>See whether finishing before your next bill is worth a faster move.</p><a class="button button-md" href="/#planner">Compare your dates and costs</a></aside>`,
       article:{
         '@type':'BlogPosting', headline:post.title, description:post.description,
         datePublished:post.date, dateModified:post.updated || post.date,

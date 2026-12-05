@@ -1,0 +1,10 @@
+{
+  "forumUrl": null,
+  "openedOn": null,
+  "categories": [
+    {"slug": "moving-out", "name": "Moving out", "about": "Notice periods, final dates and the last bill."},
+    {"slug": "transport-and-lifting", "name": "Transport and lifting", "about": "Trucks, car trips, movers and how each booking went."},
+    {"slug": "costs-and-billing", "name": "Costs and billing questions", "about": "Prorating, refunds, fees and what a facility charged."},
+    {"slug": "site-feedback", "name": "Site feedback", "about": "Ideas and problems with the calculator and guides."}
+  ]
+}
