@@ -8,6 +8,7 @@
   },
   {
     "path": "resources/move-out-checklist",
+    "related": ["guides/move-out-notice", "resources/truck-cost-worksheet"],
     "title": "Storage unit move-out checklist",
     "label": "Printable checklist",
     "description": "A practical record from checking your notice to confirming that your rental has ended.",
@@ -15,6 +16,7 @@
   },
   {
     "path": "resources/facility-message",
+    "related": ["guides/move-out-notice", "resources/move-out-checklist"],
     "title": "Message your storage facility before moving out",
     "label": "Copyable message template",
     "description": "Ask for the dates, notice instructions and final amounts needed to compare your moving options.",
@@ -22,6 +24,7 @@
   },
   {
     "path": "resources/truck-cost-worksheet",
+    "related": ["guides/truck-or-car", "guides/another-month"],
     "title": "Rental truck total-cost worksheet",
     "label": "Printable quote worksheet",
     "description": "Compare two complete moving quotes before entering the transport total in your storage exit plan.",
