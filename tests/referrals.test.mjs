@@ -28,3 +28,10 @@ test('answers select the matching advice', () => {
   assert.deepEqual([...matchOptions({goal:'switch-storage', transport:'unsure', help:'yes', distance:'long'})], ['switch-storage', 'truck', 'car', 'long-distance', 'help']);
   assert.deepEqual([...matchOptions({goal:'clear-unit', transport:'car', help:'no', distance:'long'})], ['clear-unit']);
 });
+
+test('a review link is optional, https only and never marked as paid', () => {
+  assert.throws(() => activeProviders(config({...approved, reviewsUrl:'http://example.com'})), /reviewsUrl/);
+  const card = renderCards(activeProviders(config({...approved, reviewsUrl:'https://example.com/reviews'})), 'junk-removal');
+  assert.match(card, /href="https:\/\/example\.com\/reviews" rel="nofollow noopener"/);
+  assert.doesNotMatch(renderCards([approved], 'junk-removal'), /Read customer reviews/);
+});

@@ -11,7 +11,7 @@ test('build emits linked pages, sitemap and canonical domain without ad placehol
   const blogCount = posts ? posts + 1 : 0;
   const files = await readdir('dist', {recursive:true});
   const htmlFiles = files.filter(file => file.endsWith('.html'));
-  assert.equal(htmlFiles.length, 15 + blogCount);
+  assert.equal(htmlFiles.length, 16 + blogCount);
   for (const file of htmlFiles) {
     const html = await readFile(resolve('dist',file),'utf8');
     assert.ok(html.includes('<html lang='));
@@ -34,6 +34,10 @@ test('build emits linked pages, sitemap and canonical domain without ad placehol
     '<button class="button button-md" type="submit" id="compare" autocomplete="off" disabled>'
   ]);
   assert.match(homepage, /<p id="planner-loading"[^>]*>/);
+  // The community page is linked from the menu but stays out of search until the forum opens.
+  assert.match(homepage, /href="\.\/community\/">Community</);
+  assert.match(await readFile('dist/community/index.html', 'utf8'), /name="robots" content="noindex"/);
+  assert.doesNotMatch(await readFile('dist/sitemap.xml', 'utf8'), /community/);
 });
 
 test('pages carry valid structured data and related links', async () => {

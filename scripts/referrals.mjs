@@ -17,6 +17,8 @@ export function activeProviders(config) {
     if (!provider.name || !provider.summary) fail('name and summary are required');
     if (!isHttps(provider.url)) fail('url must be the approved https tracking link');
     if (!isHttps(provider.termsUrl)) fail('termsUrl is required');
+    // Optional: a public review page for the provider, such as its BBB or Trustpilot profile.
+    if (provider.reviewsUrl != null && !isHttps(provider.reviewsUrl)) fail('reviewsUrl must be an https link');
     for (const gate of ['approvedOn', 'residenceAcceptedOn', 'payoutVerifiedOn']) {
       if (!isDate(provider[gate])) fail(`${gate} must be a YYYY-MM-DD date`);
     }
@@ -28,7 +30,7 @@ export function activeProviders(config) {
 
 export function renderCards(providers, category) {
   return providers.filter(provider => provider.category === category).map(provider =>
-    `<div class="callout referral"><p><strong>Paid link.</strong> Clear Unit Plan may earn a commission if you book through it.</p><p>${escape(provider.summary)}</p><p><a class="button button-md" href="${escape(provider.url)}" rel="sponsored nofollow noopener" target="_blank" data-referral="${provider.id}" data-category="${provider.category}">Visit ${escape(provider.name)}</a></p></div>`
+    `<div class="callout referral"><h3>${escape(provider.name)}</h3><p><strong>Paid link.</strong> Clear Unit Plan may earn a commission if you book through it.</p><p>${escape(provider.summary)}</p><p class="resource-actions"><a class="button button-md" href="${escape(provider.url)}" rel="sponsored nofollow noopener" target="_blank" data-referral="${provider.id}" data-category="${provider.category}">Visit ${escape(provider.name)}</a>${provider.reviewsUrl ? ` <a class="button secondary button-md" href="${escape(provider.reviewsUrl)}" rel="nofollow noopener" target="_blank">Read customer reviews</a>` : ''}</p></div>`
   ).join('');
 }
 
