@@ -51,6 +51,11 @@ export function track(eventName, mode = 'own_inputs') {
     input_mode: mode === 'example' ? 'example' : 'own_inputs'
   });
 }
+export function trackReferral(provider, category) {
+  const safe = value => /^[a-z0-9-]{1,40}$/.test(value ?? '');
+  if (!allowed || !safe(provider) || !safe(category)) return;
+  window.gtag('event', 'referral_click', {send_to: measurementId, provider_id: provider, provider_category: category});
+}
 function clearAnalyticsCookies() {
   for (const item of document.cookie.split(';')) {
     const name = item.split('=')[0].trim();

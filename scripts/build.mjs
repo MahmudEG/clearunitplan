@@ -1,5 +1,6 @@
 import {cp, mkdir, readdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {activeProviders, renderCards, privacyNotice} from './referrals.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const output = resolve(root, 'dist');
@@ -9,6 +10,11 @@ const pages = [
   ...JSON.parse(await readFile(resolve(root, 'content/pages.json'), 'utf8')),
   ...JSON.parse(await readFile(resolve(root, 'content/resources.json'), 'utf8'))
 ];
+const referrals = activeProviders(JSON.parse(await readFile(resolve(root, 'content/referrals.json'), 'utf8')));
+for (const page of pages) {
+  page.body = page.body.replace(/<!--referrals:([a-z-]+)-->/g, (_, category) => renderCards(referrals, category));
+  if (page.path === 'privacy' && referrals.length) page.body += privacyNotice;
+}
 const fonts = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff"><script type="module" src="/ui.js"></script><script type="module" src="/analytics.js?v=20261125-settings1"></script>`;
 const brand = `<a class="brand title-3" href="/"><img src="/favicon.svg" alt="" width="24" height="24">Clear Unit Plan</a>`;
 function header(path) {
@@ -16,7 +22,7 @@ function header(path) {
     const current = href !== '/' && (path + '/').startsWith(href.slice(1)) ? ' aria-current="page"' : '';
     return `<a class="title-4" href="${href}"${current}>${name}</a>`;
   };
-  return `<a class="skip button-sm" href="#content">Skip to content</a><header class="site-header"><div class="navbar">${brand}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button><nav id="menu" class="menu" aria-label="Main">${link('/', 'Calculator')}${link('/guides/', 'Moving guides')}${link('/method/', 'Method')}</nav></div></header>`;
+  return `<a class="skip button-sm" href="#content">Skip to content</a><header class="site-header"><div class="navbar">${brand}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button><nav id="menu" class="menu" aria-label="Main">${link('/', 'Calculator')}${link('/guides/', 'Moving guides')}${link('/find-services/', 'Find services')}${link('/method/', 'Method')}</nav></div></header>`;
 }
 const footer = `<footer class="footer wrap">${brand}<nav aria-label="Footer"><a class="body-5" href="/about/">About and contact</a><a class="body-5" href="/method/">Method</a><a class="body-5" href="/privacy/">Privacy</a><a class="body-5" href="/terms/">Terms</a></nav><p class="caption-2 muted">Estimates in US dollars. Confirm your rental terms and final bill with the facility.</p></footer>`;
 const social = (title, description, url) => `<meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="https://clearunitplan.com/og.png"><meta name="twitter:card" content="summary_large_image">`;

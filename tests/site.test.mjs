@@ -8,7 +8,7 @@ test('build emits linked pages, sitemap and canonical domain without ad placehol
   execFileSync(process.execPath, ['scripts/build.mjs']);
   const files = await readdir('dist', {recursive:true});
   const htmlFiles = files.filter(file => file.endsWith('.html'));
-  assert.equal(htmlFiles.length, 14);
+  assert.equal(htmlFiles.length, 15);
   for (const file of htmlFiles) {
     const html = await readFile(resolve('dist',file),'utf8');
     assert.ok(html.includes('<html lang='));
@@ -25,7 +25,7 @@ test('build emits linked pages, sitemap and canonical domain without ad placehol
     }
   }
   assert.equal((await readFile('dist/CNAME','utf8')).trim(), 'clearunitplan.com');
-  assert.equal((await readFile('dist/sitemap.xml','utf8')).match(/<loc>/g).length, 13);
+  assert.equal((await readFile('dist/sitemap.xml','utf8')).match(/<loc>/g).length, 14);
   const homepage = await readFile('dist/index.html', 'utf8');
   assert.deepEqual(homepage.match(/<button\b[^>]*type="submit"[^>]*>/g), [
     '<button class="button button-md" type="submit" id="compare" autocomplete="off" disabled>'
@@ -45,4 +45,10 @@ test('pages carry valid structured data and related links', async () => {
   assert.equal(guide.data['@type'], 'BreadcrumbList');
   assert.deepEqual(guide.data.itemListElement.map(item => item.item), ['https://clearunitplan.com/', 'https://clearunitplan.com/guides/', 'https://clearunitplan.com/guides/move-out-notice/']);
   assert.match(guide.html, /<nav class="related"[^]*href="\/resources\/facility-message\/"/);
+});
+
+test('the committed site shows no provider and no paid link', async () => {
+  execFileSync(process.execPath, ['scripts/build.mjs']);
+  const html = await readFile('dist/find-services/index.html', 'utf8');
+  assert.ok(!/data-referral|rel="sponsored|<!--referrals|Neighbor|Penske/.test(html));
 });
