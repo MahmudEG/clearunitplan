@@ -18,6 +18,11 @@ function hideResults() {
   empty.hidden = false;
   error.textContent = '';
   for (const field of form.querySelectorAll('[aria-invalid]')) field.removeAttribute('aria-invalid');
+  announce('cup:cleared');
+}
+// Tell the matched services section about a new or cleared result. The data stays in this page.
+function announce(name, detail) {
+  if (typeof CustomEvent === 'function' && window.dispatchEvent) window.dispatchEvent(new CustomEvent(name, {detail}));
 }
 const cash = cents => new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'}).format(cents / 100);
 const dateLabel = value => new Intl.DateTimeFormat('en-US', {dateStyle:'medium', timeZone:'UTC'}).format(new Date(value + 'T00:00:00Z'));
@@ -128,6 +133,7 @@ form.addEventListener('submit', event => {
     empty.hidden = true;
     results.focus();
     track('comparison_complete', inputMode);
+    announce('cup:compared', {comparison, today:data.today});
   } catch (exception) {
     hideResults();
     error.textContent = exception.message;

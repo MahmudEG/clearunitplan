@@ -37,7 +37,7 @@ navbar?.querySelector('.menu').addEventListener('click', event => { if (event.ta
 addEventListener('keydown', event => {
   if (event.key === 'Escape' && navbar?.classList.contains('menu-open')) { setMenu(false); toggle.focus(); }
 });
-matchMedia('(min-width: 641px)').addEventListener('change', () => setMenu(false));
+matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
 
 if ('IntersectionObserver' in window) {
   const sections = document.querySelectorAll('.reveal');
