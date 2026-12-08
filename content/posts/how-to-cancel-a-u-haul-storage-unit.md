@@ -1,0 +1,50 @@
+---
+title: How to cancel a U-Haul storage unit
+description: Empty and clean the unit, take your lock, then tell U-Haul you have left, online or in person. A checklist for US renters.
+date: 2026-12-08
+draft: false
+---
+
+U-Haul says advance notice is usually not needed. Empty and clean the unit, take your lock, then tell U-Haul you have moved out, online or at the facility. Until you do, you keep being charged. Rent is not prorated, so leaving a few days after a payment does not bring money back.
+
+Clear Unit Plan is independent and is not part of U-Haul. These steps come from U-Haul's published pages, checked December 8, 2026. Your rental agreement and location can differ.
+
+## 1. Check your next due date
+
+Rentals are month to month. Rent is due each month on the date you moved in: move in on the 15th, and rent is due on the 15th. U-Haul does not prorate storage rent. A payment covers you until the next due date, and moving out early in that month gives no refund. Plan to be out before the next due date.
+
+## 2. Empty and clean the unit
+
+- Remove everything, including trash.
+- Sweep up dirt and dust and clean any spills.
+- Leave the space clean and undamaged to avoid a cleaning fee.
+
+## 3. Remove your lock
+
+The lock is yours. Take it with you. U-Haul cannot close your storage account while your lock is still on the door.
+
+## 4. Tell U-Haul you have moved out
+
+Do not just leave. U-Haul says you will keep being charged until you complete move-out. There are two ways:
+
+- **Online:** log in to your account on uhaul.com and report that you have vacated. Your balance must be zero and the unit must already be clean. You can upload photos of the empty unit.
+- **In person:** tell the staff at your facility.
+
+## 5. Confirm it is closed
+
+Check that the account shows the unit as vacated and that no charge is coming. If you set up auto pay, make sure it stops, and watch your next card or bank statement. Keep your photos and a note of when you moved out.
+
+## Need less space instead?
+
+If you still need some storage, U-Haul lets active customers move to a smaller unit. Ask the facility staff about a transfer.
+
+## If you cannot finish before the due date
+
+Because rent is not prorated, missing the due date by a day costs a full month. Work out whether that extra month would let you use a cheaper way to move. See [whether one more month pays off](/guides/another-month/), or enter your own dates in the [calculator](/#planner).
+
+## Sources
+
+- [U-Haul self-storage FAQ: contracts, rent due date, proration, late payments and move-out policy](https://www.uhaul.com/FrequentlyAskedQuestions/Self-Storage/?categoryId=203)
+- [U-Haul Tips: Moving out of a storage unit, helpful tips and things to know](https://www.uhaul.com/Tips/moving-out-of-a-storage-unit-helpful-tips-and-things-to-know-21140/)
+
+> Renting somewhere else? The steps and notice period may differ. Read [what to ask about move-out notice](/guides/move-out-notice/).
