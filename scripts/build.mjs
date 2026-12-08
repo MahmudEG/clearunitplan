@@ -35,7 +35,7 @@ for (const page of pages) {
   // Guides and posts point readers to the forum once it is open.
   if (/^(guides|blog)\//.test(page.path) || page.path === 'find-services') page.body += communityPrompt(community);
 }
-const fonts = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="/style.css?v=20261205-providers"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)"><script type="module" src="/ui.js"></script><script type="module" src="/analytics.js?v=20261125-settings1"></script>`;
+const fonts = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="/style.css?v=20261208-guides"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)"><script type="module" src="/ui.js"></script><script type="module" src="/analytics.js?v=20261125-settings1"></script>`;
 const brand = `<a class="brand title-3" href="/"><img src="/favicon.svg" alt="" width="24" height="24">Clear Unit Plan</a>`;
 function header(path) {
   const link = (href, name) => {
@@ -72,6 +72,22 @@ function crumbs(page) {
   const trail = parts.slice(0, -1).map((part, index) => parts.slice(0, index + 1).join('/'));
   const items = [['/', 'Home'], ...trail.map(path => [`/${path}/`, find(path).label || find(path).title])];
   return `<nav class="crumbs body-5" aria-label="Breadcrumb"><ol>${items.map(([href, name]) => `<li><a href="${href}">${name}</a></li>`).join('')}<li aria-current="page">${page.title}</li></ol></nav>`;
+}
+// Guides with a recorded author and dates show a byline, a short answer and Article markup.
+const author = 'Mahmud Elgoueri';
+const longDate = date => new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric', timeZone:'UTC'});
+const isDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value ?? '');
+for (const page of pages) {
+  if (!page.updated) continue;
+  if (!isDate(page.updated) || !isDate(page.published)) throw new Error(`Page ${page.path}: published and updated must be YYYY-MM-DD dates`);
+  page.lastmod ??= page.updated;
+  page.article ??= {'@type':'Article', headline:page.title, description:page.description, datePublished:page.published, dateModified:page.updated,
+    author:{'@type':'Person', name:author, url:'https://clearunitplan.com/about/'},
+    publisher:{'@type':'Organization', name:'Clear Unit Plan', url:'https://clearunitplan.com/'},
+    mainEntityOfPage:`https://clearunitplan.com/${page.path}/`};
+  const byline = `<p class="byline body-5 muted">By <a href="/about/">${author}</a> · Updated <time datetime="${page.updated}">${longDate(page.updated)}</time></p>`;
+  const answer = page.answer ? `<div class="answer"><p class="caption-3">Short answer</p><p>${page.answer}</p></div>` : '';
+  page.body = byline + answer + page.body;
 }
 function related(page) {
   if (!page.related) return '';

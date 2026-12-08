@@ -52,6 +52,11 @@ test('pages carry valid structured data and related links', async () => {
   assert.equal(guide.data['@type'], 'BreadcrumbList');
   assert.deepEqual(guide.data.itemListElement.map(item => item.item), ['https://clearunitplan.com/', 'https://clearunitplan.com/guides/', 'https://clearunitplan.com/guides/move-out-notice/']);
   assert.match(guide.html, /<nav class="related"[^]*href="\/resources\/facility-message\/"/);
+  // Guides show a byline, a short answer and dated Article markup, and the sitemap carries the change date.
+  assert.match(guide.html, /class="byline[^>]*>By <a href="\/about\/">Mahmud Elgoueri<\/a> · Updated <time datetime="\d{4}-\d{2}-\d{2}">/);
+  assert.match(guide.html, /<div class="answer"><p class="caption-3">Short answer<\/p>/);
+  assert.match(guide.html, /"@type":"Article"[^<]*"datePublished":"2026-11-25"/);
+  assert.match(await readFile('dist/sitemap.xml', 'utf8'), /guides\/move-out-notice\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
 });
 
 test('the committed site shows no provider and no paid link', async () => {
