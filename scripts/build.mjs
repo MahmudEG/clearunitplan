@@ -28,6 +28,8 @@ if (blog.length) {
   await writeFile(home, html.replace(communityLink, '<a class="title-4" href="./blog/">Blog</a>' + communityLink));
 }
 const referrals = activeProviders(JSON.parse(await readFile(resolve(root, 'content/referrals.json'), 'utf8')));
+// Approved providers for the homepage matcher. Empty until a program is approved and links are switched on.
+await writeFile(resolve(output, 'providers.json'), JSON.stringify(referrals.map(({id, name, category, summary, url, reviewsUrl}) => ({id, name, category, summary, url, reviewsUrl:reviewsUrl ?? null}))) + '\n');
 for (const page of pages) {
   page.body = page.body.replace(/<!--referrals:([a-z-]+)-->/g, (_, category) => renderCards(referrals, category));
   if (page.path === 'privacy' && referrals.length) page.body += privacyNotice;
@@ -35,7 +37,7 @@ for (const page of pages) {
   // Guides and posts point readers to the forum once it is open.
   if (/^(guides|blog)\//.test(page.path) || page.path === 'find-services') page.body += communityPrompt(community);
 }
-const fonts = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="/style.css?v=20261208-guides"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)"><script type="module" src="/ui.js"></script><script type="module" src="/analytics.js?v=20261125-settings1"></script>`;
+const fonts = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="/style.css?v=20261208-journey3"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)"><script type="module" src="/ui.js"></script><script type="module" src="/analytics.js?v=20261125-settings1"></script>`;
 const brand = `<a class="brand title-3" href="/"><img src="/favicon.svg" alt="" width="24" height="24">Clear Unit Plan</a>`;
 function header(path) {
   const link = (href, name) => {
