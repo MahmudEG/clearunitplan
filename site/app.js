@@ -30,6 +30,11 @@ const today = () => {
   const date = new Date();
   return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
 };
+const addDays = (value, days) => {
+  const date = new Date(value + 'T00:00:00Z');
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+};
 
 function setInitialDates() {
   form.elements.today.value = today();
@@ -164,11 +169,14 @@ document.querySelector('#print').addEventListener('click', () => { track('result
 const example = document.querySelector('#example');
 example.addEventListener('click', () => {
   inputMode = 'example';
+  // Dates count from the visitor's today, so the example never lies in the past.
+  // The gaps keep the same totals: truck before the renewal, car trips after it, a later move after two renewals.
+  const start = today();
   const values = {
-    today:'2026-11-25', renewal:'2026-12-01', billingDay:'', monthly:'145', noticeDays:'0', noticeDate:'2026-11-25',
-    carDate:'2026-12-05', carTransport:'48', carOther:'0', carRent:'',
-    truckDate:'2026-11-28', truckTransport:'95', truckOther:'0', truckRent:'',
-    laterDate:'2027-01-05', laterTransport:'48', laterOther:'0', laterRent:''
+    today:start, renewal:addDays(start, 6), billingDay:'', monthly:'145', noticeDays:'0', noticeDate:start,
+    carDate:addDays(start, 10), carTransport:'48', carOther:'0', carRent:'',
+    truckDate:addDays(start, 3), truckTransport:'95', truckOther:'0', truckRent:'',
+    laterDate:addDays(start, 41), laterTransport:'48', laterOther:'0', laterRent:''
   };
   for (const [name, value] of Object.entries(values)) form.elements[name].value = value;
   form.elements.fullMonth.checked = true;
