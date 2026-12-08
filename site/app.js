@@ -40,6 +40,22 @@ includeLater.addEventListener('change', syncLaterOption);
 window.addEventListener('pageshow', syncLaterOption);
 syncLaterOption();
 
+// What to book for the cheapest plan, and what to compare between providers.
+const bookingAdvice = {
+  'Car trips': {
+    what:'Plan every trip so the last one finishes on time. If loading will take longer than expected, hourly lifting help or a cargo van can be cheaper than crossing the next bill.',
+    compare:['Count each return journey, parking and tolls.', 'Compare hourly help by the minimum hours charged, not only the rate.', 'Check the facility’s access hours for your last day.']
+  },
+  'Rental truck': {
+    what:'Reserve a truck for your finish date before comparing extras. A truck that is not available that day cannot keep this plan cheapest.',
+    compare:['Compare the full price: daily rate, mileage, fuel, tax and coverage.', 'Check pickup and return times against the facility’s access hours.', 'Read recent reviews for the pickup location you will use.']
+  },
+  'Move later': {
+    what:'Waiting is cheapest only if the later move costs what you entered. Get that quote now and confirm in writing which bills you will still pay.',
+    compare:['Confirm the later moving cost with a real quote.', 'Ask whether the monthly rate will change before your later date.', 'Set a reminder for the notice deadline of your later date.']
+  }
+};
+
 form.addEventListener('submit', event => {
   event.preventDefault();
   error.textContent = '';
@@ -67,13 +83,20 @@ form.addEventListener('submit', event => {
       ? `The truck plan’s rent and other exit charges already exceed the cheapest alternative by ${cash(-truckBreakEven)}, even with free transport and help.`
       : `The truck plan ties the cheapest alternative when truck transport and help cost <strong>${cash(truckBreakEven)}</strong>.`;
     const {finishBy, noticeBy, noticeTooLate} = comparison.beforeRenewal;
+    const earliest = comparison.options.map(option => option.finish).sort()[0];
+    const showFastest = comparison.options.some(option => option.finish !== earliest);
+    const bestOption = comparison.options.find(option => option.totalCents === comparison.best);
+    const booking = bookingAdvice[bestOption.name];
     document.querySelector('#result-content').innerHTML = `
-      <h2 id="result-title" class="heading-4">${heading}</h2>
-      <p><strong>${difference}</strong></p>
-      <p>Additional costs from ${dateLabel(data.today)} through each completed exit, under your entered billing and notice terms.</p>
+      <div class="result-summary">
+        <p class="eyebrow caption-3">Your comparison</p>
+        <h2 id="result-title" class="heading-4">${heading}</h2>
+        <p class="title-3"><strong>${difference}</strong></p>
+        <p class="body-6 muted">Additional costs from ${dateLabel(data.today)} through each completed exit, under your entered billing and notice terms.</p>
+      </div>
       <div class="result-grid${includeLater.checked ? '' : ' two-options'}">${comparison.options.map(option => `
         <article class="result-card ${option.totalCents === comparison.best ? 'winner' : ''}">
-          <h3 class="title-1">${option.name}</h3><p class="total">${cash(option.totalCents)}</p>
+          ${option.totalCents === comparison.best || (showFastest && option.finish === earliest) ? `<p class="badges">${option.totalCents === comparison.best ? '<span class="badge caption-3">Lowest cost</span>' : ''}${showFastest && option.finish === earliest ? '<span class="badge fast caption-3">Fastest finish</span>' : ''}</p>` : ''}<h3 class="title-1">${option.name}</h3><p class="total">${cash(option.totalCents)}</p>
           <div class="bar-track" aria-hidden="true"><div class="bar" style="width:${option.totalCents / max * 100}%"></div></div>
           <p class="cost-line"><span>Transport and help</span><strong>${cash(option.transportCents)}</strong></p>
           <p class="cost-line"><span>Additional rent</span><strong>${cash(option.rentCents)}</strong></p>
@@ -83,12 +106,22 @@ form.addEventListener('submit', event => {
           ${option.noticeExtended ? '<p class="result-note">The entered notice period ends after your move. Confirm the charge with the facility.</p>' : ''}
           <p class="result-note">${option.totalCents === comparison.best ? 'Lowest entered cost.' : cash(option.totalCents - comparison.best) + ' more than the lowest option.'}</p>
         </article>`).join('')}</div>
-      <h3 class="title-1">If your truck quote changes</h3>
-      <p>${truckQuoteNote}</p>
-      <p class="small">This assumes the same finish dates, rent and exit charges. Use the <a href="/resources/truck-cost-worksheet/">truck-cost worksheet</a> to check the full quote.</p>
-      <h3 class="title-1">Deadlines before your next bill</h3>
-      <p>Under the full-month estimate, give notice by <strong>${dateLabel(noticeBy)}</strong> and finish moving by <strong>${dateLabel(finishBy)}</strong> to avoid the ${dateLabel(data.renewal)} renewal charge.</p>
-      ${noticeTooLate ? '<p class="small">Your entered notice date is after this deadline. Under the estimate, moving earlier alone cannot avoid the next charge.</p>' : ''}
+      <div class="result-section deadline">
+        <h3 class="title-1">Deadlines before your next bill</h3>
+        <p>Under the full-month estimate, give notice by <strong>${dateLabel(noticeBy)}</strong> and finish moving by <strong>${dateLabel(finishBy)}</strong> to avoid the ${dateLabel(data.renewal)} renewal charge.</p>
+        ${noticeTooLate ? '<p class="small">Your entered notice date is after this deadline. Under the estimate, moving earlier alone cannot avoid the next charge.</p>' : ''}
+      </div>
+      <div class="result-section booking">
+        <h3 class="title-1">Book your plan: ${bestOption.name.toLowerCase()} by ${dateLabel(bestOption.finish)}</h3>
+        <p>${booking.what}</p>
+        <ul class="checklist">${booking.compare.map(item => `<li>${item}</li>`).join('')}</ul>
+        <p class="result-links"><a class="button button-md" href="/find-services/#compare-services">Compare service types</a> <a class="button secondary button-md" href="/find-services/#check-reviews">How to check reviews</a> <a class="text-button button-md" href="/community/">Ask other renters</a></p>
+      </div>
+      <div class="result-section">
+        <h3 class="title-1">If your truck quote changes</h3>
+        <p>${truckQuoteNote}</p>
+        <p class="small">This assumes the same finish dates, rent and exit charges. Use the <a href="/resources/truck-cost-worksheet/">truck-cost worksheet</a> to check the full quote.</p>
+      </div>
       <h3 class="title-1">Before you commit</h3><ul class="checklist"><li>Use the <a href="/resources/facility-message/">facility message template</a> to confirm that notice given on ${dateLabel(data.noticeDate)} is accepted and ask for the final bill in writing.</li><li>Book the transport and help needed to finish your chosen plan on time.</li><li>Use the <a href="/resources/move-out-checklist/">move-out checklist</a> to empty the unit and confirm account closure.</li></ul>
       <p class="small">A full extra month is counted on a renewal date. Deposits, overdue balances, refunds larger than extra rent, future rate changes and unentered charges require a separate adjustment. Verify your final amount with the facility.</p>`;
     results.hidden = false;
