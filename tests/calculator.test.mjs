@@ -64,3 +64,14 @@ test('invalid inputs are rejected rather than silently normalized', () => {
   assert.throws(() => calculate(input));
   input.options[0].finish = '2029-01-01'; assert.throws(() => calculate(input));
 });
+
+test('the homepage example keeps its totals whatever day it is run', () => {
+  // Mirrors the offsets in app.js: renewal +6, truck +3, car +10, later +41 days.
+  const add = (value, days) => { const date = new Date(value + 'T00:00:00Z'); date.setUTCDate(date.getUTCDate() + days); return date.toISOString().slice(0, 10); };
+  for (let day = 0; day < 366; day++) {
+    const start = add('2027-01-01', day);
+    const result = calculate({today:start, renewal:add(start, 6), billingDay:'', monthly:'145', noticeDays:'0', noticeDate:start,
+      options:[option('Car trips', add(start, 10), '48'), option('Rental truck', add(start, 3), '95'), option('Move later', add(start, 41), '48')]});
+    assert.deepEqual(result.options.map(item => item.totalCents), [19300, 9500, 33800], start);
+  }
+});
