@@ -50,4 +50,4 @@ Work out whether paying one more month would let you use a cheaper way to move. 
 
 - [CubeSmart self-storage FAQs: move-out notice, leases, bill payment and the mobile app](https://www.cubesmart.com/about-us/frequently-asked-questions/)
 
-> Renting somewhere else? The steps and notice period may differ. Read [what to ask about move-out notice](/guides/move-out-notice/), or see how to cancel with [Public Storage](/blog/how-to-cancel-a-public-storage-unit/) or [U-Haul](/blog/how-to-cancel-a-u-haul-storage-unit/). Check [whether your last month is prorated](/blog/do-storage-units-prorate-when-you-move-out/) before you pick a date.
+> Renting somewhere else? The steps and notice period may differ. Read [what to ask about move-out notice](/guides/move-out-notice/), or see how to cancel with [Public Storage](/blog/how-to-cancel-a-public-storage-unit/), [Extra Space](/blog/how-to-cancel-an-extra-space-storage-unit/) or [U-Haul](/blog/how-to-cancel-a-u-haul-storage-unit/). Check [whether your last month is prorated](/blog/do-storage-units-prorate-when-you-move-out/) before you pick a date.
