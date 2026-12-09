@@ -3,12 +3,12 @@
     "path": "resources",
     "title": "Free storage move-out worksheets",
     "label": "Moving resources",
-    "description": "Prepare your notice, collect complete truck quotes and keep a record of your storage exit.",
-    "body": "<h2>Before you book transport</h2><p>Start with the <a href='/resources/facility-message/'>facility message template</a>. It asks for the notice deadline and a final amount for each possible moving date, so your comparison starts with confirmed terms.</p><h2>Compare complete quotes</h2><p>Use the <a href='/resources/truck-cost-worksheet/'>truck-cost worksheet</a> to include mileage, fuel, taxes and help. Transfer the total to the <a href='/#planner'>move-out calculator</a> and compare it against car trips and a later move.</p><h2>Finish the rental</h2><p>Take the <a href='/resources/move-out-checklist/'>move-out checklist</a> with you. It includes the final unit check, closure confirmation and the records to keep.</p><p>Each resource can be printed or saved as a PDF using your browser. No account or email is required.</p>"
+    "description": "Free printable storage move-out resources: a message to send your facility, a truck-quote worksheet and a checklist for the day you empty the unit.",
+    "body": "<p>These free resources cover the paperwork side of leaving a storage unit. Use them in order: confirm your terms with the facility, compare complete transport quotes, then keep a record of the day you empty the unit and close the rental.</p><h2>Before you book transport</h2><p>Start with the <a href='/resources/facility-message/'>facility message template</a>. It asks for the notice deadline and a final amount for each possible moving date, so your comparison starts with confirmed terms.</p><h2>Compare complete quotes</h2><p>Use the <a href='/resources/truck-cost-worksheet/'>truck-cost worksheet</a> to include mileage, fuel, taxes and help. Transfer the total to the <a href='/#planner'>move-out calculator</a> and compare it against car trips and a later move.</p><h2>Finish the rental</h2><p>Take the <a href='/resources/move-out-checklist/'>move-out checklist</a> with you. It includes the final unit check, closure confirmation and the records to keep.</p><p>Each resource can be printed or saved as a PDF using your browser. No account or email is required.</p><p>Not sure yet whether to rent a truck or make several car trips? Read the <a href='/guides/truck-or-car/'>truck or car trips worked example</a> first.</p>"
   },
   {
     "path": "resources/move-out-checklist",
-    "related": ["guides/move-out-notice", "resources/truck-cost-worksheet"],
+    "related": ["guides/move-out-notice", "resources/truck-cost-worksheet", "guides/truck-or-car"],
     "title": "Storage unit move-out checklist",
     "label": "Printable checklist",
     "description": "A practical record from checking your notice to confirming that your rental has ended.",

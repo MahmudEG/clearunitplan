@@ -47,7 +47,8 @@ test('pages carry valid structured data and related links', async () => {
     return {html, data:JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])};
   };
   const home = await read('index.html');
-  assert.deepEqual(home.data['@graph'].map(item => item['@type']), ['Organization', 'WebSite']);
+  assert.deepEqual(home.data['@graph'].map(item => item['@type']), ['Organization', 'WebSite', 'WebApplication']);
+  assert.equal(home.data['@graph'][2].offers.price, '0');
   const guide = await read('guides/move-out-notice/index.html');
   assert.equal(guide.data['@type'], 'BreadcrumbList');
   assert.deepEqual(guide.data.itemListElement.map(item => item.item), ['https://clearunitplan.com/', 'https://clearunitplan.com/guides/', 'https://clearunitplan.com/guides/move-out-notice/']);
