@@ -46,6 +46,6 @@ Suppose your facility confirms the $46.77 charge for finishing on December 10, a
 
 In the [move-out calculator](/#planner), compare from November 25 with the next unpaid renewal on December 1 and monthly rent of $145. For this example, use seven days of notice given on November 20. Enter November 30 and $100 under Rental truck, then December 10 and $65 under Car trips. Under Car trips, open **Use a confirmed rent amount** and enter $46.77. That amount replaces the $145 estimate for those trips. Enter any separate facility fees under **Other exit charges**.
 
-For a full additional month, see [how to tell whether waiting pays off](/guides/another-month/).
+For a full additional month, see [how to tell whether waiting pays off](/guides/another-month/). To compare transport for the same deadline, read [rental truck or car trips](/guides/truck-or-car/). Company-specific cancellation steps: [Public Storage](/blog/how-to-cancel-a-public-storage-unit/), [CubeSmart](/blog/how-to-cancel-a-cubesmart-storage-unit/) and [U-Haul](/blog/how-to-cancel-a-u-haul-storage-unit/).
 
 > This is general information, not legal advice. Your rental agreement and your facility's written confirmation decide what you owe.

@@ -92,8 +92,8 @@ export function blogPages(posts) {
   const entry = post => `<article class="post-card"><p class="body-5 muted"><time datetime="${post.date}">${longDate(post.date)}</time></p><h2><a href="/blog/${post.slug}/">${escape(post.title)}</a></h2><p>${escape(post.description)}</p></article>`;
   const index = {
     path:'blog', title:'Storage move-out blog', label:'Blog',
-    description:'Posts about emptying a storage unit, moving costs and rental deadlines.',
-    body:`<div class="post-list">${posts.map(entry).join('')}</div>`, draft:posts.every(post => post.draft)
+    description:'Posts on cancelling a storage unit with major US operators, prorated last-month rent and the move-out costs to check before your next bill.',
+    body:`<p>Each post answers one practical question about leaving a storage unit, such as how a specific company handles cancellation or whether your last month is prorated. Operator details come from the company's published pages and show the date they were checked. Policies change and individual facilities can differ, so confirm the details with your own store before you pick a moving date.</p><p>For the cost side of the decision, start with the <a href="/guides/">moving guides</a> or compare your own dates in the <a href="/#planner">calculator</a>.</p><div class="post-list">${posts.map(entry).join('')}</div>`, draft:posts.every(post => post.draft)
   };
   return [index, ...posts.map(post => {
     const updated = post.updated ? ` · Updated <time datetime="${post.updated}">${longDate(post.updated)}</time>` : '';
@@ -105,8 +105,9 @@ export function blogPages(posts) {
         '@type':'BlogPosting', headline:post.title, description:post.description,
         datePublished:post.date, dateModified:post.updated || post.date,
         author:{'@type':'Person', name:post.author, url:`${site}/about/`},
-        publisher:{'@type':'Organization', name:'Clear Unit Plan', url:`${site}/`},
-        mainEntityOfPage:`${site}/blog/${post.slug}/`
+        publisher:{'@type':'Organization', '@id':`${site}/#organization`, name:'Clear Unit Plan', url:`${site}/`},
+        mainEntityOfPage:`${site}/blog/${post.slug}/`,
+        image:{'@type':'ImageObject', url:`${site}/og.png`, width:1200, height:630}
       }
     };
   })];
