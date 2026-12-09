@@ -27,10 +27,17 @@ if (blog.length) {
   if (!html.includes(communityLink)) throw new Error('Homepage menu changed: cannot add the Blog link');
   await writeFile(home, html.replace(communityLink, '<a class="title-4" href="./blog/">Blog</a>' + communityLink));
 }
+// Contact email for the About page. Leave empty until the address receives mail; the page then lists GitHub issues only.
+const contactEmail = '';
+const issues = "<a href='https://github.com/MahmudEG/clearunitplan/issues'>open a public issue in the project repository</a>";
+const contact = contactEmail
+  ? `<p>Email <a href='mailto:${contactEmail}'>${contactEmail}</a> for corrections, questions or private reports. You can also ${issues} to report a calculation problem or suggest an improvement.</p>`
+  : `<p>To report a mistake, a calculation problem or an improvement, ${issues}. Issues are public.</p>`;
 const referrals = activeProviders(JSON.parse(await readFile(resolve(root, 'content/referrals.json'), 'utf8')));
 // Approved providers for the homepage matcher. Empty until a program is approved and links are switched on.
 await writeFile(resolve(output, 'providers.json'), JSON.stringify(referrals.map(({id, name, category, summary, url, reviewsUrl}) => ({id, name, category, summary, url, reviewsUrl:reviewsUrl ?? null}))) + '\n');
 for (const page of pages) {
+  page.body = page.body.replace('<!--contact-->', contact);
   page.body = page.body.replace(/<!--referrals:([a-z-]+)-->/g, (_, category) => renderCards(referrals, category));
   if (page.path === 'privacy' && referrals.length) page.body += privacyNotice;
   if (page.path === 'privacy' && community.open) page.body += forumPrivacyNotice;
