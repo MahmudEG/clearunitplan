@@ -27,17 +27,24 @@ if (blog.length) {
   if (!html.includes(communityLink)) throw new Error('Homepage menu changed: cannot add the Blog link');
   await writeFile(home, html.replace(communityLink, '<a class="title-4" href="./blog/">Blog</a>' + communityLink));
 }
+// Contact email for the About page. Leave empty until the address receives mail; the page then lists GitHub issues only.
+const contactEmail = '';
+const issues = "<a href='https://github.com/MahmudEG/clearunitplan/issues'>open a public issue in the project repository</a>";
+const contact = contactEmail
+  ? `<p>Email <a href='mailto:${contactEmail}'>${contactEmail}</a> for corrections, questions or private reports. You can also ${issues} to report a calculation problem or suggest an improvement.</p>`
+  : `<p>To report a mistake, a calculation problem or an improvement, ${issues}. Issues are public.</p>`;
 const referrals = activeProviders(JSON.parse(await readFile(resolve(root, 'content/referrals.json'), 'utf8')));
 // Approved providers for the homepage matcher. Empty until a program is approved and links are switched on.
 await writeFile(resolve(output, 'providers.json'), JSON.stringify(referrals.map(({id, name, category, summary, url, reviewsUrl}) => ({id, name, category, summary, url, reviewsUrl:reviewsUrl ?? null}))) + '\n');
 for (const page of pages) {
+  page.body = page.body.replace('<!--contact-->', contact);
   page.body = page.body.replace(/<!--referrals:([a-z-]+)-->/g, (_, category) => renderCards(referrals, category));
   if (page.path === 'privacy' && referrals.length) page.body += privacyNotice;
   if (page.path === 'privacy' && community.open) page.body += forumPrivacyNotice;
   // Guides and posts point readers to the forum once it is open.
   if (/^(guides|blog)\//.test(page.path) || page.path === 'find-services') page.body += communityPrompt(community);
 }
-const fonts = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="/style.css?v=20261209-dash2"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)"><script type="module" src="/ui.js"></script><script type="module" src="/analytics.js?v=20261125-settings1"></script>`;
+const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="/style.css?v=20261210-dash3"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)"><script type="module" src="/ui.js"></script><script type="module" src="/analytics.js?v=20261125-settings1"></script>`;
 const brand = `<a class="brand title-3" href="/"><img src="/favicon.svg" alt="" width="24" height="24">Clear Unit Plan</a>`;
 function header(path) {
   const link = (href, name) => {
@@ -85,7 +92,8 @@ for (const page of pages) {
   page.lastmod ??= page.updated;
   page.article ??= {'@type':'Article', headline:page.title, description:page.description, datePublished:page.published, dateModified:page.updated,
     author:{'@type':'Person', name:author, url:'https://clearunitplan.com/about/'},
-    publisher:{'@type':'Organization', name:'Clear Unit Plan', url:'https://clearunitplan.com/'},
+    publisher:{'@type':'Organization', '@id':'https://clearunitplan.com/#organization', name:'Clear Unit Plan', url:'https://clearunitplan.com/'},
+    image:{'@type':'ImageObject', url:'https://clearunitplan.com/og.png', width:1200, height:630},
     mainEntityOfPage:`https://clearunitplan.com/${page.path}/`};
   const byline = `<p class="byline body-5 muted">By <a href="/about/">${author}</a> · Updated <time datetime="${page.updated}">${longDate(page.updated)}</time></p>`;
   const answer = page.answer ? `<div class="answer"><p class="caption-3">Short answer</p><p>${page.answer}</p></div>` : '';
@@ -100,7 +108,7 @@ for (const page of pages) {
   const folder = resolve(output, page.path);
   await mkdir(folder, {recursive:true});
   const url = `https://clearunitplan.com/${page.path}/`;
-  const html = `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${page.title} | Clear Unit Plan</title><meta name="description" content="${page.description}">${page.draft ? '<meta name="robots" content="noindex">' : ''}<link rel="canonical" href="${url}">${social(page.title, page.description, url)}${fonts}${breadcrumbs(page)}${page.article ? jsonLd(page.article) : ''}</head><body>${header(page.path)}<main id="content" class="article wrap">${crumbs(page)}<p class="eyebrow caption-3">${page.label}</p><h1 class="heading-2">${page.title}</h1><p class="lead">${page.description}</p>${page.body}${related(page)}</main>${footer}</body></html>`;
+  const html = `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${page.title}${page.title.includes('Clear Unit Plan') ? '' : ' | Clear Unit Plan'}</title><meta name="description" content="${page.description}">${page.draft ? '<meta name="robots" content="noindex">' : ''}<link rel="canonical" href="${url}">${social(page.title, page.description, url)}${fonts}${breadcrumbs(page)}${page.article ? jsonLd(page.article) : ''}</head><body>${header(page.path)}<main id="content" class="article wrap">${crumbs(page)}<p class="eyebrow caption-3">${page.label}</p><h1 class="heading-2">${page.title}</h1><p class="lead">${page.description}</p>${page.body}${related(page)}</main>${footer}</body></html>`;
   await writeFile(resolve(folder, 'index.html'), html);
 }
 const listed = pages.filter(page => !page.draft);

@@ -48,4 +48,4 @@ Work out whether paying one more month would let you use a cheaper way to move. 
 - [Public Storage help: vacating your storage unit](https://help.publicstorage.com/rent-a-unit/rental-faqs/zzz-Vacating_Your_Storage_Unit_(Moving_Out))
 - [Public Storage article, September 2, 2026: moving out, notice, billing and final steps](https://www.publicstorage.com/blog/storage-tips/cancelling-public-storage-a-step-by-step-process.html)
 
-> Renting somewhere else? The steps and notice period may differ. Read [what to ask about move-out notice](/guides/move-out-notice/).
+> Renting somewhere else? The steps and notice period may differ. Read [what to ask about move-out notice](/guides/move-out-notice/), or see how to cancel with [CubeSmart](/blog/how-to-cancel-a-cubesmart-storage-unit/), [Extra Space](/blog/how-to-cancel-an-extra-space-storage-unit/) or [U-Haul](/blog/how-to-cancel-a-u-haul-storage-unit/). Check [whether your last month is prorated](/blog/do-storage-units-prorate-when-you-move-out/) before you pick a date.

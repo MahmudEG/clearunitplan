@@ -47,4 +47,4 @@ Because rent is not prorated, missing the due date by a day costs a full month. 
 - [U-Haul self-storage FAQ: contracts, rent due date, proration, late payments and move-out policy](https://www.uhaul.com/FrequentlyAskedQuestions/Self-Storage/?categoryId=203)
 - [U-Haul Tips: Moving out of a storage unit, helpful tips and things to know](https://www.uhaul.com/Tips/moving-out-of-a-storage-unit-helpful-tips-and-things-to-know-21140/)
 
-> Renting somewhere else? The steps and notice period may differ. Read [what to ask about move-out notice](/guides/move-out-notice/).
+> Renting somewhere else? The steps and notice period may differ. Read [what to ask about move-out notice](/guides/move-out-notice/), or see how to cancel with [Public Storage](/blog/how-to-cancel-a-public-storage-unit/), [CubeSmart](/blog/how-to-cancel-a-cubesmart-storage-unit/) or [Extra Space](/blog/how-to-cancel-an-extra-space-storage-unit/). Check [whether your last month is prorated](/blog/do-storage-units-prorate-when-you-move-out/) before you pick a date.

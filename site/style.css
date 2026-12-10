@@ -214,7 +214,8 @@ a.forum-card:hover{background:var(--mint);border-color:var(--green)}
 .footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:var(--s400);padding-block:var(--s700) var(--s400)}
 .footer-brand{display:grid;gap:var(--s100);align-content:start;max-width:320px}
 .footer-col{display:grid;gap:var(--s100);align-content:start}
-.footer-col a,.footer nav a{text-decoration:none;color:var(--muted);transition:color .3s var(--curve)}
+.footer-col a,.footer nav a{display:inline-flex;align-items:center;min-height:24px;text-decoration:none;color:var(--muted);transition:color .3s var(--curve)}
+.footer nav .analytics-settings{min-height:24px}
 .footer-col a:hover,.footer nav a:hover{color:var(--ink);text-decoration:underline}
 .footer-base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s200);padding-block:var(--s300) var(--s400);border-top:1px solid var(--line)}
 .footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s100) var(--s300)}
@@ -226,9 +227,9 @@ a.forum-card:hover{background:var(--mint);border-color:var(--green)}
 /* Articles */
 .article{max-width:810px;padding-block:var(--s700) var(--s800)}
 .crumbs{margin-bottom:var(--s300)}
-.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:var(--s50) var(--s75);color:var(--muted)}
-.crumbs li{display:flex;align-items:center;gap:var(--s75)}
-.crumbs li+li::before{content:'/';color:var(--field)}
+.crumbs ol{list-style:none;color:var(--muted)}
+.crumbs li{display:inline}
+.crumbs li+li::before{content:'/';color:var(--field);margin-inline:var(--s75)}
 .crumbs a{text-decoration:none}
 .crumbs a:hover{color:var(--ink);text-decoration:underline}
 .article>.eyebrow{margin-bottom:var(--s100)}
@@ -406,6 +407,8 @@ a.forum-card:hover{background:var(--mint);border-color:var(--green)}
 .step-ill{width:100%;height:auto;max-height:112px;padding:var(--s100);border-radius:8px;background:var(--soft)}
 .journey-steps li+li .journey-card::before{content:'';position:absolute;left:calc(-1 * var(--s200));top:64px;width:var(--s200);border-top:2px dashed var(--field)}
 .learn{padding-bottom:var(--s600)}
+.home-answer{display:grid;gap:var(--s100);margin-top:var(--s400);padding:var(--s300);border:1px solid var(--green);border-radius:12px;background:var(--mint)}
+.home-answer p{margin:0}
 .step .caption-2{margin-left:var(--s75)}
 .step.sub .step-number{width:24px;height:24px;font-size:12px;line-height:16px;background:var(--mint);color:var(--green)}
 .result-step{margin-top:var(--s400);margin-bottom:0;scroll-margin-top:var(--s900)}
@@ -721,3 +724,4 @@ a.forum-card:hover{background:var(--mint);border-color:var(--green)}
   .input-panel,.near-you,.advice,.matches{display:none!important}
   .workspace{display:block}
 }
+.answer-band .home-answer{margin:0 0 var(--s300)}
