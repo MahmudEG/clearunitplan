@@ -635,7 +635,7 @@ a.forum-card:hover{background:var(--mint);border-color:var(--green)}
 }
 /* Input panel and dashboard */
 .workspace{display:grid;grid-template-columns:minmax(340px,400px) minmax(0,1fr);gap:var(--s300);align-items:start;padding-bottom:var(--s700);scroll-margin-top:var(--s900)}
-.input-panel{position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:var(--shadow);padding:var(--s300) var(--s300) 0}
+.input-panel{position:sticky;top:88px;max-height:calc(100vh - 104px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--field) transparent;scrollbar-gutter:stable;border:1px solid var(--line);border-radius:20px;background:var(--paper);box-shadow:var(--shadow);padding:var(--s300) var(--s300) 0}
 .panel-head,.dash-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--s100) var(--s200)}
 .panel-head h2,.dash-head h2,.dash-head p{margin:0}
 .input-panel .step.sub{margin:var(--s300) 0 var(--s100)}
@@ -705,6 +705,17 @@ a.forum-card:hover{background:var(--mint);border-color:var(--green)}
 .advice .tips-title{margin:var(--s300) 0 var(--s100)}
 .advice .faq{max-width:none}
 .advice .faq details{padding:var(--s100) var(--s200)}
+/* Desktop: a wider panel with two-column fields so less of it scrolls inside its box. */
+@media(min-width:1200px){
+  .workspace{grid-template-columns:460px minmax(0,1fr)}
+  .input-panel .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s200) var(--s100)}
+  /* Line up the inputs across each row even when one label wraps to two lines. */
+  .input-panel .fields>label{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start;row-gap:var(--s75)}
+  /* Car trips and Rental truck: the three amounts sit in two columns. */
+  .input-panel .option-grid fieldset.panel:has(>label+label){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s100)}
+  .input-panel .option-grid fieldset.panel:has(>label+label)>legend,.input-panel .option-grid fieldset.panel:has(>label+label)>details{grid-column:1/-1}
+  .input-panel .option-grid fieldset.panel:has(>label+label)>label{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start;row-gap:var(--s75)}
+}
 @media(max-width:960px){
   .workspace{grid-template-columns:minmax(0,1fr)}
   .input-panel{position:static;max-height:none;overflow:visible}
