@@ -79,3 +79,11 @@ if ('IntersectionObserver' in window) {
     words.forEach(word => lighter.observe(word));
   }
 }
+
+// A link to a folded section, such as /#tips, opens it.
+function openTarget() {
+  const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target?.tagName === 'DETAILS') target.open = true;
+}
+addEventListener('hashchange', openTarget);
+openTarget();

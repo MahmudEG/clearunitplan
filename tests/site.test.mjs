@@ -30,9 +30,21 @@ test('build emits linked pages, sitemap and canonical domain without ad placehol
   assert.equal((await readFile('dist/CNAME','utf8')).trim(), 'clearunitplan.com');
   assert.equal((await readFile('dist/sitemap.xml','utf8')).match(/<loc>/g).length, 14 + blogCount);
   const homepage = await readFile('dist/index.html', 'utf8');
+  // One form with one submit button. The place box sits in it but has its own button.
   assert.deepEqual(homepage.match(/<button\b[^>]*type="submit"[^>]*>/g), [
     '<button class="button button-md" type="submit" id="compare" autocomplete="off" disabled>'
   ]);
+  assert.equal(homepage.match(/<form\b/g).length, 1);
+  assert.equal(homepage.match(/<header\b/g).length, 1);
+  assert.match(homepage, /<\/header>\s*<main>/);
+  // An input panel and a dashboard with the comparison, suggestions, the map and advice.
+  assert.match(homepage, /<aside class="input-panel"[^]*<form id="plan-form">[^]*id="map-query"[^]*<\/form>\s*<\/aside>/);
+  const dashboard = homepage.match(/<section class="dashboard"[^]*<\/main>/)[0];
+  for (const id of ['results', 'matches', 'near-you', 'map-load', 'tips']) assert.match(dashboard, new RegExp(`id="${id}"`));
+  assert.deepEqual([...dashboard.matchAll(/data-category="([a-z]+)"/g)].map(match => match[1]), ['storage', 'truck', 'movers', 'donation']);
+  const menu = homepage.match(/<nav id="menu"[^]*?<\/nav>/)[0];
+  assert.doesNotMatch(menu, /guides|find-services/);
+  assert.doesNotMatch((await readFile('dist/guides/index.html', 'utf8')).match(/<nav id="menu"[^]*?<\/nav>/)[0], /Moving guides|Find services/);
   assert.match(homepage, /<p id="planner-loading"[^>]*>/);
   // The community page is linked from the menu but stays out of search until the forum opens.
   assert.match(homepage, /href="\.\/community\/">Community</);
@@ -81,4 +93,23 @@ test('a published post gets a page, menu link, sitemap date and structured data'
     // Leave dist as the real site.
     execFileSync(process.execPath, ['scripts/build.mjs']);
   }
+});
+
+test('the map ships with Leaflet, stays off until asked and is disclosed', async () => {
+  execFileSync(process.execPath, ['scripts/build.mjs']);
+  const page = await readFile('dist/index.html', 'utf8');
+  assert.match(page, /id="map-load"/);
+  assert.match(page, /src="\.\/map-ui\.js\?v=/);
+  assert.doesNotMatch(await readFile('dist/find-services/index.html', 'utf8'), /map-load/);
+  // No third-party map request in the page itself: the tiles and Leaflet load after Load map.
+  assert.doesNotMatch(page, /tile\.openstreetmap|nominatim|overpass-api|leaflet\.(js|css)/);
+  await stat('dist/vendor/leaflet/leaflet.js');
+  await stat('dist/vendor/leaflet/leaflet.css');
+  await stat('dist/vendor/leaflet/LICENSE');
+  const ui = await readFile('dist/map-ui.js', 'utf8');
+  assert.doesNotMatch(ui, /analytics\.js|gtag|dataLayer|localStorage|sessionStorage|history\.|location\.hash/);
+  const privacy = await readFile('dist/privacy/index.html', 'utf8');
+  assert.match(privacy, /id='storage-map'|id="storage-map"/);
+  assert.match(privacy, /Nominatim/);
+  assert.match(privacy, /Overpass/);
 });

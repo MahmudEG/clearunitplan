@@ -1,4 +1,4 @@
-// Step 4 of the homepage: services ranked against the visitor's result.
+// Suggested services on the dashboard, ranked against the visitor's result.
 // It listens for the calculator's events. Answers and results stay in this page and are never sent or saved.
 import {matchContext, rankServices} from './match.js?v=20261208-journey';
 import {trackReferral} from './analytics.js?v=20261125-settings1';
@@ -6,7 +6,10 @@ import {trackReferral} from './analytics.js?v=20261125-settings1';
 const section = document.querySelector('#matches');
 const list = section?.querySelector('[data-match-list]');
 const summary = section?.querySelector('[data-match-summary]');
-const questions = section?.querySelector('[data-match-questions]');
+const questions = document.querySelector('[data-match-questions]');
+const form = document.getElementById('plan-form');
+// Service types that have places the map can look for.
+const NEARBY = {'truck-rental':'truck', 'moving-help':'movers', 'full-service':'movers', 'junk-removal':'donation', 'cheaper-storage':'storage'};
 const escape = value => String(value).replace(/[&<>"']/g, char => `&#${char.charCodeAt(0)};`);
 const dateLabel = value => new Intl.DateTimeFormat('en-US', {dateStyle:'medium', timeZone:'UTC'}).format(new Date(value + 'T00:00:00Z'));
 let context = null;
@@ -34,10 +37,10 @@ function providerCards(service) {
 }
 
 function render() {
-  const answers = Object.fromEntries(new FormData(questions));
+  const answers = Object.fromEntries(['help', 'distance', 'goal'].map(name => [name, form.elements[name].value]));
   const ranked = rankServices(context, answers, providers);
   summary.textContent = `Ranked for your cheapest plan, ${context.planName.toLowerCase()}, finishing by ${dateLabel(context.finish)}.`;
-  list.innerHTML = ranked.map((service, index) => `
+  const cards = ranked.map((service, index) => `
     <article class="match-card${index === 0 ? ' top' : ''}">
       <div class="match-head">
         <div class="match-score">${ring(service.score)}<p><span class="match-number">${service.score}%</span><span class="caption-2 muted">${service.label}</span></p></div>
@@ -46,13 +49,23 @@ function render() {
       </div>
       <ul class="match-reasons body-6">${service.reasons.map(reason => `<li class="${reason.ok ? 'ok' : 'no'}">${reason.ok ? check : cross}${reason.text}</li>`).join('')}</ul>
       ${providerCards(service)}
-      <a class="match-next button-sm" href="${service.next.href}">${service.next.label}</a>
-    </article>`).join('');
+      <p class="match-actions">${NEARBY[service.id] ? `<button type="button" class="button secondary button-sm" data-nearby="${NEARBY[service.id]}">Find nearby</button>` : ''}<a class="match-next button-sm" href="${service.next.href}">${service.next.label}</a></p>
+    </article>`);
+  // The three best fits show; the rest fold away to keep the step short.
+  list.innerHTML = cards.slice(0, 3).join('') + (cards.length > 3 ? `<details class="match-more"><summary class="button-sm">Show ${cards.length - 3} more options</summary>${cards.slice(3).join('')}</details>` : '');
   section.classList.add('has-result');
+  // The map starts on the best-matching service type that has places near you.
+  const first = ranked.find(service => NEARBY[service.id]);
+  if (first) dispatchEvent(new CustomEvent('cup:category', {detail:{category:NEARBY[first.id], auto:true}}));
 }
 
 if (section) {
   list.addEventListener('click', event => {
+    const nearby = event.target.closest('[data-nearby]');
+    if (nearby) {
+      dispatchEvent(new CustomEvent('cup:category', {detail:{category:nearby.dataset.nearby, auto:false}}));
+      document.getElementById('near-you')?.scrollIntoView({behavior:'smooth', block:'start'});
+    }
     const link = event.target.closest('[data-referral]');
     if (link) trackReferral(link.dataset.referral, link.dataset.category);
   });
