@@ -15,6 +15,8 @@ form.addEventListener('input', () => {
 });
 function hideResults() {
   results.hidden = true;
+  shown = false;
+  if (status) status.textContent = 'Updates as you change your details.';
   empty.hidden = false;
   error.textContent = '';
   for (const field of form.querySelectorAll('[aria-invalid]')) field.removeAttribute('aria-invalid');
@@ -66,26 +68,25 @@ const bookingAdvice = {
   }
 };
 
-form.addEventListener('submit', event => {
-  event.preventDefault();
+// Calculate and draw the dashboard. A visitor's explicit update is measured; live updates are not.
+const status = document.querySelector('#dash-status');
+let shown = false;
+function compute({live = false} = {}) {
   error.textContent = '';
   try {
     const data = Object.fromEntries(new FormData(form));
     const plans = [['car','Car trips'], ['truck','Rental truck']];
     if (includeLater.checked) plans.push(['later','Move later']);
     const comparison = calculate({
-      ...data,
+      today:data.today, renewal:data.renewal, monthly:data.monthly, noticeDays:data.noticeDays, noticeDate:data.noticeDate,
+      billingDay:data.billingDay, fullMonth:data.fullMonth,
       options: plans.map(([key, name]) => ({
         name, finish: data[key + 'Date'], transport: data[key + 'Transport'], other: data[key + 'Other'], rentOverride: data[key + 'Rent']
       }))
     });
     const max = Math.max(1, ...comparison.options.map(option => option.totalCents));
     const names = comparison.winners.join(' and ');
-    const heading = comparison.winners.length > 1 ? names + ' tie at ' + cash(comparison.best) : names + ' costs least at ' + cash(comparison.best);
     const nextCost = Math.min(...comparison.options.map(option => option.totalCents).filter(cost => cost > comparison.best));
-    const difference = Number.isFinite(nextCost)
-      ? 'The next higher estimate is ' + cash(nextCost - comparison.best) + ' more.'
-      : 'All estimates have the same total.';
     const [car, truck, later] = comparison.options;
     const alternativeCents = Math.min(car.totalCents, later?.totalCents ?? Infinity);
     const truckBreakEven = alternativeCents - truck.rentCents - truck.otherCents;
@@ -97,55 +98,92 @@ form.addEventListener('submit', event => {
     const showFastest = comparison.options.some(option => option.finish !== earliest);
     const bestOption = comparison.options.find(option => option.totalCents === comparison.best);
     const booking = bookingAdvice[bestOption.name];
+    const tile = (label, value, note, tone = '') => `<div class="kpi ${tone}"><p class="caption-2 muted">${label}</p><p class="kpi-value">${value}</p><p class="caption-2">${note}</p></div>`;
     document.querySelector('#result-content').innerHTML = `
       <div class="result-summary">
-        <p class="eyebrow caption-3">Your comparison</p>
-        <h2 id="result-title" class="heading-4">${heading}</h2>
-        <p class="title-3"><strong>${difference}</strong></p>
-        <p class="body-6 muted">Additional costs from ${dateLabel(data.today)} through each completed exit, under your entered billing and notice terms.</p>
+        <h3 id="result-title" class="heading-5">${comparison.winners.length > 1 ? names + ' tie at ' + cash(comparison.best) : names + ' costs least at ' + cash(comparison.best)}</h3>
+        <p class="caption-2 muted">Additional costs from ${dateLabel(data.today)} through each completed exit, under your entered billing and notice terms.</p>
       </div>
-      <div class="result-grid${includeLater.checked ? '' : ' two-options'}">${comparison.options.map(option => `
-        <article class="result-card ${option.totalCents === comparison.best ? 'winner' : ''}">
-          ${option.totalCents === comparison.best || (showFastest && option.finish === earliest) ? `<p class="badges">${option.totalCents === comparison.best ? '<span class="badge caption-3">Lowest cost</span>' : ''}${showFastest && option.finish === earliest ? '<span class="badge fast caption-3">Fastest finish</span>' : ''}</p>` : ''}<h3 class="title-1">${option.name}</h3><p class="total">${cash(option.totalCents)}</p>
-          <div class="bar-track" aria-hidden="true"><div class="bar" style="width:${option.totalCents / max * 100}%"></div></div>
-          <p class="cost-line"><span>Transport and help</span><strong>${cash(option.transportCents)}</strong></p>
-          <p class="cost-line"><span>Additional rent</span><strong>${cash(option.rentCents)}</strong></p>
-          <p class="cost-line"><span>Other exit charges</span><strong>${cash(option.otherCents)}</strong></p>
-          <p class="result-note">Finish moving by <strong>${dateLabel(option.finish)}</strong>.<br>Assumed billing release <strong>${dateLabel(option.release)}</strong>.</p>
-          <p class="small">${option.override ? 'Your confirmed additional rent overrides the monthly estimate.' : option.renewals + ' full renewal charge' + (option.renewals === 1 ? '' : 's') + ' included.'}</p>
-          ${option.noticeExtended ? '<p class="result-note">The entered notice period ends after your move. Confirm the charge with the facility.</p>' : ''}
-          <p class="result-note">${option.totalCents === comparison.best ? 'Lowest entered cost.' : cash(option.totalCents - comparison.best) + ' more than the lowest option.'}</p>
-        </article>`).join('')}</div>
-      <div class="result-section deadline">
-        <h3 class="title-1">Deadlines before your next bill</h3>
-        <p>Under the full-month estimate, give notice by <strong>${dateLabel(noticeBy)}</strong> and finish moving by <strong>${dateLabel(finishBy)}</strong> to avoid the ${dateLabel(data.renewal)} renewal charge.</p>
-        ${noticeTooLate ? '<p class="small">Your entered notice date is after this deadline. Under the estimate, moving earlier alone cannot avoid the next charge.</p>' : ''}
+      <div class="kpis">
+        ${tile('Cheapest plan', cash(comparison.best), names, 'good')}
+        ${tile('You save', Number.isFinite(nextCost) ? cash(nextCost - comparison.best) : '$0', Number.isFinite(nextCost) ? 'against the next plan' : 'all plans cost the same')}
+        ${tile('Give notice by', dateLabel(noticeBy), noticeTooLate ? 'Your notice date is later than this' : 'to avoid the next bill', noticeTooLate ? 'warn' : '')}
+        ${tile('Finish moving by', dateLabel(finishBy), 'before the ' + dateLabel(data.renewal) + ' renewal')}
       </div>
-      <div class="result-section booking">
-        <h3 class="title-1">Book your plan: ${bestOption.name.toLowerCase()} by ${dateLabel(bestOption.finish)}</h3>
-        <p>${booking.what}</p>
-        <ul class="checklist">${booking.compare.map(item => `<li>${item}</li>`).join('')}</ul>
-        <p class="result-links"><a class="button button-md" href="/find-services/#compare-services">Compare service types</a> <a class="button secondary button-md" href="/find-services/#check-reviews">How to check reviews</a> <a class="text-button button-md" href="/community/">Ask other renters</a></p>
+      <figure class="cost-chart">
+        <figcaption class="title-3">What makes up each total</figcaption>
+        <ul class="chart-legend caption-2" aria-hidden="true"><li><span class="key transport"></span>Transport and help</li><li><span class="key rent"></span>Extra rent</li><li><span class="key other"></span>Other charges</li></ul>
+        ${comparison.options.map(option => `
+        <div class="chart-row${option.totalCents === comparison.best ? ' best' : ''}">
+          <span class="chart-label body-5">${option.name}</span>
+          <span class="chart-bar" role="img" aria-label="${option.name}: ${cash(option.transportCents)} transport and help, ${cash(option.rentCents)} extra rent, ${cash(option.otherCents)} other charges">${[['transport', option.transportCents], ['rent', option.rentCents], ['other', option.otherCents]].map(([kind, cents]) => cents ? `<span class="seg ${kind}" style="width:${cents / max * 100}%"></span>` : '').join('')}</span>
+          <strong class="chart-total body-4">${cash(option.totalCents)}</strong>
+        </div>`).join('')}
+      </figure>
+      <div class="table-scroll"><table class="compact-table plan-table">
+        <thead><tr><th>Plan</th><th>Transport</th><th>Extra rent</th><th>Other</th><th>Total</th><th>Finish by</th><th>Bills</th></tr></thead>
+        <tbody>${comparison.options.map(option => `<tr class="${option.totalCents === comparison.best ? 'best' : ''}">
+          <th scope="row">${option.name}${option.totalCents === comparison.best ? ' <span class="badge caption-3">Lowest cost</span>' : ''}${showFastest && option.finish === earliest ? ' <span class="badge fast caption-3">Fastest</span>' : ''}</th>
+          <td>${cash(option.transportCents)}</td><td>${cash(option.rentCents)}</td><td>${cash(option.otherCents)}</td><td><strong>${cash(option.totalCents)}</strong></td>
+          <td>${dateLabel(option.finish)}</td><td>${option.override ? 'Confirmed' : option.renewals}${option.noticeExtended ? '*' : ''}</td></tr>`).join('')}</tbody>
+      </table></div>
+      ${comparison.options.some(option => option.noticeExtended) ? '<p class="caption-2 muted">* The entered notice period ends after this move. Confirm the charge with the facility.</p>' : ''}
+      <div class="plan-card">
+        <div>
+          <h3 class="title-1">Your plan: ${bestOption.name.toLowerCase()} by ${dateLabel(bestOption.finish)}</h3>
+          <p class="body-6">${booking.what}</p>
+          <ul class="checklist body-6">${booking.compare.map(item => `<li>${item}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <h3 class="title-3">Before you commit</h3>
+          <ul class="checklist body-6"><li>Confirm that notice given on ${dateLabel(data.noticeDate)} is accepted, using the <a href="/resources/facility-message/">facility message</a>.</li><li>Book transport and help for ${dateLabel(bestOption.finish)}.</li><li>${truckQuoteNote}</li></ul>
+        </div>
       </div>
-      <div class="result-section">
-        <h3 class="title-1">If your truck quote changes</h3>
-        <p>${truckQuoteNote}</p>
-        <p class="small">This assumes the same finish dates, rent and exit charges. Use the <a href="/resources/truck-cost-worksheet/">truck-cost worksheet</a> to check the full quote.</p>
-      </div>
-      <h3 class="title-1">Before you commit</h3><ul class="checklist"><li>Use the <a href="/resources/facility-message/">facility message template</a> to confirm that notice given on ${dateLabel(data.noticeDate)} is accepted and ask for the final bill in writing.</li><li>Book the transport and help needed to finish your chosen plan on time.</li><li>Use the <a href="/resources/move-out-checklist/">move-out checklist</a> to empty the unit and confirm account closure.</li></ul>
-      <p class="small">A full extra month is counted on a renewal date. Deposits, overdue balances, refunds larger than extra rent, future rate changes and unentered charges require a separate adjustment. Verify your final amount with the facility.</p>`;
+      <p class="caption-2 muted">A full extra month is counted on a renewal date. Deposits, overdue balances, refunds larger than extra rent, future rate changes and unentered charges need a separate adjustment. Verify your final amount with the facility.</p>`;
     results.hidden = false;
+    results.classList.remove('is-stale');
     empty.hidden = true;
-    results.focus();
-    track('comparison_complete', inputMode);
+    shown = true;
+    status.textContent = 'Up to date.';
+    if (!live) {
+      track('comparison_complete', inputMode);
+      // On narrow screens the dashboard sits below the inputs, so bring it into view.
+      if (typeof matchMedia === 'function' && matchMedia('(max-width: 960px)').matches) results.scrollIntoView({block:'start'});
+      results.focus({preventScroll:true});
+    }
     announce('cup:compared', {comparison, today:data.today});
   } catch (exception) {
+    if (live && shown) {
+      results.classList.add('is-stale');
+      status.textContent = exception.message + ' The dashboard shows your last complete result.';
+      return;
+    }
     hideResults();
     error.textContent = exception.message;
   }
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  compute();
 });
 
-form.addEventListener('input', hideResults);
+// Live updates: once a result is showing, recalculate shortly after each change.
+// Location and needs only change the suggestions, which update on their own.
+let timer = null;
+form.addEventListener('input', event => {
+  if (event.target?.closest?.('.input-location')) return;
+  if (!shown) return;
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    if (form.checkValidity()) compute({live:true});
+    else {
+      results.classList.add('is-stale');
+      status.textContent = 'Finish the highlighted details to update. The dashboard shows your last complete result.';
+    }
+  }, 350);
+});
+
 form.addEventListener('reset', () => {
   hideResults();
   inputMode = 'own_inputs';

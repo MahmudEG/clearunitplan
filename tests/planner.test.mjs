@@ -30,17 +30,19 @@ test('the form compares two plans by default and adds the later plan only when s
   const form = {
     ...target(), elements:{...fields, includeLater},
     querySelectorAll() { return []; },
+    checkValidity() { return true; },
     requestSubmit() { this.dispatch('submit'); }
   };
   const result = {};
-  const results = {focus() {}};
+  const results = {focus() {}, classList:{add() {}, remove() {}}};
+  const status = {};
   const example = target();
   const compare = {disabled:true};
   const loading = {hidden:false};
   const events = [];
   const elements = {'#plan-form':form, '#later-fields':later, '#result-content':result,
     '#results':results, '#empty':{}, '#error':{}, '#print':target(), '#example':example,
-    '#compare':compare, '#planner-loading':loading};
+    '#compare':compare, '#planner-loading':loading, '#dash-status':status};
   const timers = [];
   runInNewContext(source, {
     calculate, track(...args) { events.push(args); }, window:target(),
@@ -51,7 +53,8 @@ test('the form compares two plans by default and adds the later plan only when s
           .map(([name, field]) => [name, field.value]);
       }
     },
-    setTimeout(callback) { timers.push(callback); }
+    setTimeout(callback) { timers.push(callback); },
+    clearTimeout() {}
   });
   assert.equal(compare.disabled, false);
   assert.equal(example.disabled, false);
@@ -64,24 +67,32 @@ test('the form compares two plans by default and adds the later plan only when s
   assert.equal(later.disabled, true);
   form.requestSubmit();
   assert.equal(results.hidden, false);
-  assert.match(result.innerHTML, /All estimates have the same total/);
-  assert.match(result.innerHTML, /give notice by <strong>Nov 30, 2026<\/strong> and finish moving by <strong>Nov 30, 2026<\/strong>/);
+  assert.match(result.innerHTML, /all plans cost the same/);
+  assert.match(result.innerHTML, /Give notice by<\/p><p class="kpi-value">Nov 30, 2026<\/p>/);
+  assert.match(result.innerHTML, /Finish moving by<\/p><p class="kpi-value">Nov 30, 2026<\/p>/);
   assert.match(result.innerHTML, /ties the cheapest alternative when truck transport and help cost <strong>\$50\.00/);
-  assert.equal((result.innerHTML.match(/<article/g) ?? []).length, 2);
+  assert.equal((result.innerHTML.match(/<th scope="row">/g) ?? []).length, 2);
+  assert.equal(status.textContent, 'Up to date.');
 
   example.dispatch('click');
   assert.equal(later.hidden, false);
   assert.equal(later.disabled, false);
-  assert.match(result.innerHTML, /Move later<\/h3><p class="total">\$338\.00/);
+  assert.match(result.innerHTML, /<span class="chart-label body-5">Move later<\/span>[^]*?\$338\.00/);
   assert.match(result.innerHTML, /ties the cheapest alternative when truck transport and help cost <strong>\$193\.00/);
   assert.deepEqual(events.at(-1), ['comparison_complete', 'example']);
 
+  // Once a result shows, edits update the dashboard live and are not counted as new comparisons.
+  const completions = () => events.filter(([name]) => name === 'comparison_complete').length;
+  const counted = completions();
   includeLater.checked = false;
-  form.dispatch('input');
   includeLater.dispatch('change');
-  assert.equal(results.hidden, true);
+  form.dispatch('input');
+  timers.shift()();
+  assert.equal(results.hidden, false);
+  assert.equal((result.innerHTML.match(/<th scope="row">/g) ?? []).length, 2);
+  assert.equal(completions(), counted);
   form.requestSubmit();
-  assert.equal((result.innerHTML.match(/<article/g) ?? []).length, 2);
+  assert.equal((result.innerHTML.match(/<th scope="row">/g) ?? []).length, 2);
   includeLater.checked = true;
   includeLater.dispatch('change');
   assert.equal(fields.laterTransport.value, '48');

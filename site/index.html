@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google-site-verification" content="spjpt11ftJTyQWC8h6fQ5A0qv-Ggj4m7sMxYPY0PIH8">
-  <title>Storage move out cost calculator | Clear Unit Plan</title>
+  <title>Storage move-out planner and cost calculator | Clear Unit Plan</title>
   <meta name="description" content="Compare a rental truck, car trips and a later move out. See how your storage renewal date and notice period change the total cost.">
   <link rel="canonical" href="https://clearunitplan.com/">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -21,39 +21,37 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="./style.css?v=20261210-price1">
+  <link rel="stylesheet" href="./style.css?v=20261210-dash3">
   <script type="module" src="./ui.js"></script>
   <script type="module" src="./analytics.js?v=20261125-settings1"></script>
-  <script type="module" src="./app.js?v=20261208-example"></script>
-  <script type="module" src="./journey.js?v=20261208-journey"></script>
+  <script type="module" src="./app.js?v=20261209-dash1"></script>
+  <script type="module" src="./journey.js?v=20261209-dash1"></script>
+  <script type="module" src="./map-ui.js?v=20261209-dash1"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://clearunitplan.com/#organization","name":"Clear Unit Plan","url":"https://clearunitplan.com/","logo":"https://clearunitplan.com/favicon.svg"},{"@type":"WebSite","@id":"https://clearunitplan.com/#website","name":"Clear Unit Plan","url":"https://clearunitplan.com/","inLanguage":"en-US","publisher":{"@id":"https://clearunitplan.com/#organization"}},{"@type":"WebApplication","@id":"https://clearunitplan.com/#calculator","name":"Clear Unit Plan storage move-out calculator","url":"https://clearunitplan.com/","description":"Free browser calculator that compares a rental truck, car trips and a later move-out date in US dollars. Inputs and results stay in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://clearunitplan.com/#organization"}}]}</script>
 </head>
 <body>
-  <a class="skip button-sm" href="#planner">Skip to calculator</a>
+  <a class="skip button-sm" href="#planner">Skip to the planner</a>
   <header class="site-header">
     <div class="navbar">
       <a class="brand title-3" href="./"><img src="./favicon.svg" alt="" width="24" height="24">Clear Unit Plan</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
       <nav id="menu" class="menu" aria-label="Main">
-        <a class="title-4" href="./" aria-current="page">Calculator</a>
-        <a class="title-4" href="./guides/">Moving guides</a>
-        <a class="title-4" href="./find-services/">Find services</a>
+        <a class="title-4" href="./" aria-current="page">Planner</a>
         <a class="title-4" href="./community/">Community</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero wrap">
+    <section class="hero-compact wrap">
       <div class="hero-copy">
-        <h1 class="heading-1 hero-title">Find the cheapest way<br>to empty your<br>storage unit</h1>
-        <p class="hero-sub body-3">Compare car trips, a rental truck and a later move using your own quotes, renewal date and notice period.</p>
-        <div class="hero-cta"><a class="button button-md" href="#planner">Compare my costs<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="40" y1="128" x2="216" y2="128"/><polyline points="144 56 216 128 144 200"/></svg></a><a class="text-button button-md" href="#how">See how it works</a></div>
-        <ul class="trust body-5" aria-label="What to expect">
-          <li><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"/></svg>Free, no account</li>
-          <li><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"/></svg>Entries stay in your browser</li>
-          <li><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"/></svg>Takes about two minutes</li>
-        </ul>
+      <h1 class="heading-2">Plan your storage move-out</h1>
+      <p class="body-3 muted">Compare car trips, a rental truck and waiting a month against your next bill. Then find storage and help near you.</p>
+      <ul class="trust body-5" aria-label="What to expect">
+        <li><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"/></svg>Free, no account</li>
+        <li><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"/></svg>Entries stay in your browser</li>
+        <li><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="40 144 96 200 224 72"/></svg>About two minutes</li>
+      </ul>
       </div>
       <div class="hero-visual">
         <svg class="scene" viewBox="0 0 520 380" role="img" aria-label="Boxes leave a storage unit for a rental truck before the next bill date">
@@ -90,43 +88,20 @@
       </div>
     </section>
 
-    <section class="wrap block journey" id="how" aria-labelledby="how-title">
-      <div class="section-heading"><p class="eyebrow caption-3">How to use Clear Unit Plan</p><h2 id="how-title" class="heading-3">From your next bill to the right help, in four steps</h2><p class="body-3 muted">Everything is on this page. Follow the steps from top to bottom.</p></div>
-      <ol class="journey-steps">
-        <li><a class="journey-card" href="#learn"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><path class="i-soft i-line" d="M80 24 C64 14 38 14 22 20 V84 C38 78 64 78 80 88 Z"/><path class="i-paper i-line" d="M80 24 C96 14 122 14 138 20 V84 C122 78 96 78 80 88 Z"/><line class="i-line" x1="34" y1="36" x2="66" y2="32"/><line class="i-line" x1="34" y1="50" x2="66" y2="46"/><line class="i-line" x1="94" y1="32" x2="126" y2="36"/><line class="i-line" x1="94" y1="46" x2="126" y2="50"/><line class="i-line" x1="94" y1="60" x2="116" y2="62"/></svg><span class="step-number body-4">1</span><h3 class="title-1">Learn the basics</h3><p class="body-6 muted">Short guides on notice periods and renewal dates. Optional.</p></a></li>
-        <li><a class="journey-card" href="#planner"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><rect class="i-paper i-line" x="30" y="10" width="100" height="80" rx="8"/><rect class="i-soft i-line" x="42" y="24" width="76" height="14" rx="4"/><rect class="i-soft i-line" x="42" y="46" width="76" height="14" rx="4"/><rect class="i-green" x="42" y="68" width="44" height="12" rx="4"/><line class="i-line blink" x1="70" y1="49" x2="70" y2="57"/></svg><span class="step-number body-4">2</span><h3 class="title-1">Enter your terms and quotes</h3><p class="body-6 muted">Your next bill, notice period and what each plan costs.</p></a></li>
-        <li><a class="journey-card" href="#your-result"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><line class="i-line" x1="24" y1="86" x2="136" y2="86"/><rect class="i-soft i-line bar-grow" x="34" y="30" width="24" height="56" rx="4"/><rect class="i-green bar-grow" x="68" y="58" width="24" height="28" rx="4"/><rect class="i-soft i-line bar-grow" x="102" y="16" width="24" height="70" rx="4"/><circle class="i-paper i-line" cx="80" cy="40" r="11"/><polyline class="i-line" points="74 40 78 44 86 36"/></svg><span class="step-number body-4">3</span><h3 class="title-1">Read your result</h3><p class="body-6 muted">The cheapest plan, its deadlines and what to book.</p></a></li>
-        <li><a class="journey-card" href="#matches"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><rect class="i-paper i-line" x="16" y="38" width="66" height="40" rx="4"/><path class="i-paper i-line" d="M82 50 H100 L112 64 V78 H82 Z"/><circle class="i-green" cx="34" cy="80" r="8"/><circle class="i-green" cx="98" cy="80" r="8"/><circle class="i-track" cx="130" cy="34" r="20"/><circle class="i-ring" cx="130" cy="34" r="20" stroke-dasharray="113 126" transform="rotate(-90 130 34)"/><text class="i-small strong" x="130" y="38" text-anchor="middle">92%</text></svg><span class="step-number body-4">4</span><h3 class="title-1">Get matched services</h3><p class="body-6 muted">Each kind of help scored against your result.</p></a></li>
-      </ol>
-    </section>
-
-    <section class="wrap learn" id="learn" aria-labelledby="learn-title">
-      <p class="step title-2"><span class="step-number body-4" aria-hidden="true">1</span><span id="learn-title">Learn the basics</span><span class="caption-2 muted">optional, two minutes each</span></p>
-      <div class="guide-grid">
-        <a class="card link-card" href="./guides/truck-or-car/"><h3 class="title-1">Truck or car trips?</h3><p class="body-3 muted">Compare total transport costs against the next renewal.</p><span class="button-sm">Read the worked example</span></a>
-        <a class="card link-card" href="./guides/move-out-notice/"><h3 class="title-1">The notice deadline</h3><p class="body-3 muted">Emptying a unit and ending the rental can be separate steps.</p><span class="button-sm">See what to ask</span></a>
-        <a class="card link-card" href="./guides/another-month/"><h3 class="title-1">One more month?</h3><p class="body-3 muted">Find how much a later move has to save to cover the extra rent.</p><span class="button-sm">See the threshold</span></a>
-      </div>
+    <section class="wrap answer-band" aria-labelledby="move-out-cost-title">
       <div class="home-answer" id="move-out-cost">
-        <h2 class="title-1">How much does it cost to move out of a storage unit?</h2>
+        <h2 id="move-out-cost-title" class="title-1">How much does it cost to move out of a storage unit?</h2>
         <p class="body-3">It depends on how you move, whether you pay for help and whether you finish before your next storage charge. Car trips can cost little more than fuel. Hired moving help averages about $40 an hour for labor only, and local moving companies typically charge $50 to $150 an hour, often for two movers and a truck. An extra month of rent can outweigh the difference between methods, so compare your own quotes against your renewal date below.</p>
         <p class="caption-2 muted">Hourly rates from the <a href="https://www.taskrabbit.com/cost-guides/help-moving">TaskRabbit moving cost guide</a>, updated December 1, 2026. Local quotes vary.</p>
       </div>
     </section>
 
-    <section class="band" id="planner">
-      <div class="wrap">
-        <div class="planner-head">
-          <div class="section-heading">
-            <p class="step title-2"><span class="step-number body-4" aria-hidden="true">2</span>Calculate</p>
-            <h2 class="heading-2">Start with your next bill</h2>
-            <p class="body-3 muted">Compare car trips and a rental truck using your rental terms and moving dates. Add a later move if you’re considering waiting.</p>
-          </div>
-          <p class="privacy-note body-5"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="88" width="176" height="128" rx="8"/><path d="M88,88V56a40,40,0,0,1,80,0V88"/></svg>Calculated on your device. Nothing is sent.</p>
-        </div>
+    <section class="wrap workspace" id="planner" aria-label="Move-out planner">
+      <aside class="input-panel" aria-labelledby="inputs-title">
+        <div class="panel-head"><h2 id="inputs-title" class="heading-6">Your details</h2><p class="privacy-note caption-2"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="88" width="176" height="128" rx="8"/><path d="M88,88V56a40,40,0,0,1,80,0V88"/></svg>Stays on your device</p></div>
         <p id="planner-loading" class="body-4">The calculator needs JavaScript. If the form stays disabled, use the <a href="/resources/truck-cost-worksheet/">truck-cost worksheet</a> and <a href="/guides/truck-or-car/">worked comparison</a>.</p>
         <form id="plan-form">
-          <p class="step sub title-3"><span class="step-number body-4" aria-hidden="true">A</span>Your rental terms</p>
+          <p class="step sub title-3"><span class="step-number body-4" aria-hidden="true">1</span>Rental terms</p>
           <fieldset class="panel"><legend class="title-1">Storage and notice</legend><div class="fields">
             <label>Compare costs from<input name="today" type="date" required><span>Money already paid before this date is excluded.</span></label>
             <label>Next unpaid renewal<input name="renewal" type="date" required><span>Use your billing date, including an unpaid bill due today.</span></label>
@@ -136,8 +111,7 @@
           </div>
           <details><summary class="button-sm">Does your next bill fall in a shorter month?</summary><label>Regular billing day (optional)<input name="billingDay" type="number" inputmode="numeric" min="1" max="31" step="1"><span>For example, enter 31 if your February bill falls on the 28th but your agreement bills on the 31st in longer months. Otherwise leave this blank.</span></label></details>
           <label class="check"><input name="fullMonth" type="checkbox" required><span>I am comparing full monthly charges due on the renewal date. I will enter a rent amount confirmed by the facility for any option with different billing or refunds.</span></label></fieldset>
-
-          <p class="step sub title-3"><span class="step-number body-4" aria-hidden="true">B</span>Each plan’s finish date and cost</p>
+          <p class="step sub title-3"><span class="step-number body-4" aria-hidden="true">2</span>Moving options</p>
           <div class="option-grid">
             <fieldset class="panel"><legend class="title-1">Car trips</legend>
               <label>Date you can finish every trip<input name="carDate" type="date" required></label>
@@ -161,94 +135,88 @@
               </fieldset>
             </fieldset>
           </div>
-
-          <p class="caption-2 muted assumptions">The estimate counts a full new month if your finish date or notice end falls on a renewal date. Actual billing, notice and refunds depend on your agreement.</p>
-          <p id="error" class="body-4" role="alert"></p>
-          <div class="form-actions">
-            <button class="button button-md" type="submit" id="compare" autocomplete="off" disabled>Compare my costs</button>
-            <button class="button secondary button-md" type="button" id="example" autocomplete="off" disabled>Fill in the example</button>
-            <button class="text-button button-md" type="reset">Clear entries</button>
-          </div>
-        </form>
-        <p class="step title-2 result-step" id="your-result"><span class="step-number body-4" aria-hidden="true">3</span>Your result</p>
-        <div id="empty" class="empty"><h3 class="title-1">Your comparison appears here</h3><p class="body-6 muted">Add your dates and quotes, or fill in the example to see how a result reads.</p><div class="empty-preview" aria-hidden="true"><span></span><span></span><span></span></div></div>
-        <section id="results" class="results" aria-labelledby="result-title" tabindex="-1" hidden><div id="result-content"></div><div class="result-actions"><button type="button" class="button secondary button-md" id="print">Print my comparison</button> <a class="button button-md" href="#matches">See services that fit you</a></div></section>
-      </div>
-    </section>
-
-    <section class="wrap block matches" id="matches" aria-labelledby="matches-title">
-      <div class="section-heading">
-        <p class="step title-2"><span class="step-number body-4" aria-hidden="true">4</span>Services that fit you</p>
-        <h2 id="matches-title" class="heading-3">Your matched services</h2>
-        <p class="body-3 muted" data-match-summary aria-live="polite">Compare your costs first. Your matches appear here.</p>
-      </div>
-      <form class="match-questions" data-match-questions aria-label="Tell us about your move">
+          <p class="step sub title-3"><span class="step-number body-4" aria-hidden="true">3</span>Location and needs</p>
+          <fieldset class="panel input-location"><legend class="title-1">Location and needs</legend>
+            <div class="place-row"><label for="map-query">ZIP code or city<input id="map-query" name="place" type="search" autocomplete="postal-code" placeholder="78701 or Austin, TX"><span>Optional. Only used to find places near you.</span></label><button type="button" id="map-find" class="button secondary button-md">Show places</button></div>
+            <div class="match-questions" data-match-questions>
         <label>Do you need lifting help?<select name="help"><option value="unsure">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
         <label>How far are things going?<select name="distance"><option value="local">Same area</option><option value="long">Another city or state</option></select></label>
         <label>What do you want to do?<select name="goal"><option value="move-out">Move everything out</option><option value="switch-storage">Switch to another unit</option><option value="clear-unit">Clear out items</option></select></label>
-      </form>
-      <div class="match-empty">
-        <div class="match-ghosts" aria-hidden="true"><span></span><span></span><span></span></div>
-        <p class="body-5">Run the calculator above and each kind of moving help gets a match score from 0 to 100%.</p>
-        <a class="button secondary button-md" href="#planner">Go to the calculator</a>
-      </div>
-      <div class="match-list" data-match-list></div>
-      <p class="caption-2 muted match-note">How the score works: up to 30 points for carrying out your cheapest plan, 20 for being bookable before your finish date, 15 each for your goal and lifting help, and 10 each for distance and usual price level. Booking times and price levels are typical, not quotes. Named providers appear only after we join their program, and paid links are always labelled. Your answers stay in this page.</p>
-    </section>
+            </div>
+          </fieldset>
+          <p class="caption-2 muted assumptions">The estimate counts a full new month if your finish date or notice end falls on a renewal date. Actual billing, notice and refunds depend on your agreement.</p>
+          <p id="error" class="body-4" role="alert"></p>
+          <div class="form-actions input-actions">
+            <button class="button button-md" type="submit" id="compare" autocomplete="off" disabled>Update my dashboard</button>
+            <button class="button secondary button-md" type="button" id="example" autocomplete="off" disabled>Try the example</button>
+            <button class="text-button button-md" type="reset">Clear</button>
+          </div>
+        </form>
+      </aside>
 
-    <section class="wrap block reveal">
-      <div class="section-heading"><h2 class="heading-3">The truck quote is only part of the cost</h2><p class="body-3 muted">A cheap move that finishes late can cost more than a pricier one that beats the bill.</p></div>
-      <div class="benefits">
-        <article class="card wide"><span class="card-icon"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8"/><line x1="176" y1="24" x2="176" y2="56"/><line x1="80" y1="24" x2="80" y2="56"/><line x1="40" y1="88" x2="216" y2="88"/></svg></span><h3 class="heading-5">See which bills each plan crosses</h3><p class="body-3 muted">Every option shows how many renewals it includes, so one extra day never hides a full month of rent.</p></article>
-        <article class="card"><span class="card-icon"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M96,192a32,32,0,0,0,64,0"/><path d="M56,104a72,72,0,0,1,144,0c0,35.8,8.3,64.6,14.9,76a8,8,0,0,1-6.9,12H48a8,8,0,0,1-6.9-12C47.7,168.6,56,139.8,56,104Z"/></svg></span><h3 class="heading-6">Catch the notice period</h3><p class="body-3 muted">An empty unit can still be billing. Your notice days are counted in the total.</p></article>
-        <article class="card"><span class="card-icon"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M72,40H184a8,8,0,0,1,5.7,13.7L128,128,66.3,53.7A8,8,0,0,1,72,40Z"/><path d="M72,216H184a8,8,0,0,0,5.7-13.7L128,128,66.3,202.3A8,8,0,0,0,72,216Z"/></svg></span><h3 class="heading-6">Price waiting honestly</h3><p class="body-3 muted">The later plan includes the move you will still have to pay for.</p></article>
-        <article class="card wide"><span class="card-icon"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="88" width="176" height="128" rx="8"/><path d="M88,88V56a40,40,0,0,1,80,0V88"/></svg></span><h3 class="heading-5">Keep your entries private</h3><p class="body-3 muted">Dates and amounts are calculated in your browser and are cleared when you reload. No account is needed.</p></article>
-      </div>
-    </section>
+      <section class="dashboard" aria-labelledby="dash-title">
+        <div class="dash-head"><h2 id="dash-title" class="heading-5">Your dashboard</h2><p class="caption-2 muted" id="dash-status" aria-live="polite">Updates as you change your details.</p></div>
+        <div id="empty" class="empty dash-card"><span class="phase-art" aria-hidden="true"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><line class="i-line" x1="24" y1="86" x2="136" y2="86"/><rect class="i-soft i-line bar-grow" x="34" y="30" width="24" height="56" rx="4"/><rect class="i-green bar-grow" x="68" y="58" width="24" height="28" rx="4"/><rect class="i-soft i-line bar-grow" x="102" y="16" width="24" height="70" rx="4"/><circle class="i-paper i-line" cx="80" cy="40" r="11"/><polyline class="i-line" points="74 40 78 44 86 36"/></svg></span><h3 class="heading-6">Your comparison appears here</h3><p class="body-6 muted">Fill in your details on the left, or try the example to see a full dashboard.</p><div class="empty-preview" aria-hidden="true"><span></span><span></span><span></span></div></div>
+        <section id="results" class="results" aria-labelledby="result-title" tabindex="-1" hidden><div id="result-content"></div><div class="result-actions"><button type="button" class="button secondary button-sm" id="print">Print my comparison</button></div></section>
 
-    <section class="wrap tagline">
-      <p class="heading-2" data-words>Know what waiting costs<br>before the next bill arrives</p>
-    </section>
+        <section class="dash-card matches" id="matches" aria-labelledby="matches-title">
+          <div class="card-head"><span class="phase-art" aria-hidden="true"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><rect class="i-paper i-line" x="16" y="38" width="66" height="40" rx="4"/><path class="i-paper i-line" d="M82 50 H100 L112 64 V78 H82 Z"/><circle class="i-green" cx="34" cy="80" r="8"/><circle class="i-green" cx="98" cy="80" r="8"/><circle class="i-track" cx="130" cy="34" r="20"/><circle class="i-ring" cx="130" cy="34" r="20" stroke-dasharray="113 126" transform="rotate(-90 130 34)"/><text class="i-small strong" x="130" y="38" text-anchor="middle">92%</text></svg></span><div><h3 id="matches-title" class="heading-6">Suggested services</h3><p class="caption-2 muted" data-match-summary aria-live="polite">Compare your costs first. Suggestions appear here.</p></div></div>
+          <div class="match-empty"><p class="body-6 muted">Each kind of moving help gets a match score once your comparison is ready.</p></div>
+          <div class="match-list" data-match-list></div>
+          <details class="match-note"><summary class="caption-2">How the score works</summary><p class="caption-2 muted">Up to 30 points for carrying out your cheapest plan, 20 for being bookable before your finish date, 15 each for your goal and lifting help, and 10 each for distance and usual price level. Booking times and price levels are typical, not quotes. Named providers appear only after we join their program, and paid links are always labelled.</p></details>
+        </section>
 
+        <section class="dash-card near-you" id="near-you" aria-labelledby="near-title">
+          <div class="card-head"><span class="phase-art" aria-hidden="true"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><path class="i-soft i-line" d="M20 24 L60 14 L100 24 L140 14 V76 L100 86 L60 76 L20 86 Z"/><line class="i-line" x1="60" y1="14" x2="60" y2="76"/><line class="i-line" x1="100" y1="24" x2="100" y2="86"/><path class="i-dash" d="M34 70 C 52 56, 70 64, 84 46"/><path class="i-green" d="M96 18 C84 18 76 27 76 37 C76 50 96 66 96 66 C96 66 116 50 116 37 C116 27 108 18 96 18 Z"/><circle class="i-paper" cx="96" cy="37" r="7"/></svg></span><div><h3 id="near-title" class="heading-6">Near you</h3><p class="caption-2 muted">Places listed in OpenStreetMap. Add the prices you get and the list ranks them by distance and price.</p></div></div>
+          <div class="chips" role="group" aria-label="What to find"><button type="button" class="chip body-5" data-category="storage" aria-pressed="true">Storage</button><button type="button" class="chip body-5" data-category="truck" aria-pressed="false">Truck rental</button><button type="button" class="chip body-5" data-category="movers" aria-pressed="false">Movers</button><button type="button" class="chip body-5" data-category="donation" aria-pressed="false">Donate or drop off</button></div>
+          <p id="storage-map-fallback" class="caption-2 muted">The map needs JavaScript.</p>
+          <div id="storage-map" class="storage-map" hidden>
+            <div id="map-start" class="map-start"><p class="body-6">Enter a ZIP code on the left and choose Show places, or load the map and click your location. Nothing contacts OpenStreetMap until you do. <a href="/privacy/#storage-map">Read what is shared</a>.</p><button id="map-load" class="button secondary button-md" type="button">Load map</button></div>
+            <div id="map-layout" class="map-layout" hidden>
+              <div id="map-canvas" class="map-canvas" role="region" aria-label="Map of nearby places"></div>
+              <div class="map-controls"><label for="map-radius">Within<select id="map-radius"><option value="5">5 miles</option><option value="10" selected>10 miles</option><option value="25">25 miles</option></select></label><label for="map-weight">What matters more<input id="map-weight" type="range" min="0" max="100" step="10" value="50" aria-describedby="map-weight-ends"><span id="map-weight-ends" class="map-weight-ends caption-2"><span>Lower price</span><span>Shorter distance</span></span></label></div>
+              <p id="map-status" class="map-status body-5" role="status" aria-live="polite"></p>
+              <ol id="map-top" class="map-top"></ol>
+              <div id="map-selected" class="map-selected" tabindex="-1" hidden></div>
+              <details id="map-all" hidden><summary class="body-5"><span>Add prices for <span id="map-count">0</span> places</span></summary><p class="caption-2 muted" id="map-price-hint">Enter the price you were quoted. The ranking updates as you type.</p><ul id="map-list" class="map-list"></ul></details>
+            </div>
+          </div>
+        </section>
 
-    <section class="band reveal">
-      <div class="wrap block split">
-        <div class="section-heading"><h2 class="heading-3">Notice rules differ between operators</h2><p class="body-3 muted">These published examples are why the calculator asks for your own notice period. Reviewed November 25, 2026.</p></div>
-        <div class="stack">
-          <a class="card link-card" href="https://help.publicstorage.com/rent-a-unit/rental-faqs/zzz-Vacating_Your_Storage_Unit_(Moving_Out)"><h3 class="title-1">Public Storage</h3><p class="body-3 muted">Asks customers to give notice at least 7 days before moving out.</p><span class="button-sm">Read their instructions</span></a>
-          <a class="card link-card" href="https://www.extraspace.com/self-storage/faq/whats-the-process-for-moving-out/"><h3 class="title-1">Extra Space</h3><p class="body-3 muted">Lists at least 15 days of written notice or 10 days of verbal notice.</p><span class="button-sm">Read their FAQ</span></a>
-          <p class="caption-2 muted">Clear Unit Plan is independent of storage operators and moving companies.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap block reveal">
-      <div class="section-heading"><h2 class="heading-3">Questions before you compare</h2></div>
-      <div class="faq">
-        <details><summary class="title-2">Is the calculator free?</summary><p class="body-3 muted">Yes. It runs in your browser and does not ask for an account or payment.</p></details>
-        <details><summary class="title-2">Where do my entries go?</summary><p class="body-3 muted">They stay on your device. They are not sent to us, added to the page address or saved after you reload.</p></details>
-        <details><summary class="title-2">How is extra rent estimated?</summary><p class="body-3 muted">A full monthly charge is counted for each renewal on or before the later of your finish date and your notice end date.</p></details>
-        <details><summary class="title-2">What if my facility prorates or refunds rent?</summary><p class="body-3 muted">Ask for the final amount and enter it as the confirmed rent amount for that plan.</p></details>
-        <details><summary class="title-2">Does it find truck prices for me?</summary><p class="body-3 muted">No. Bring your own quotes, including mileage, fuel, tax, coverage and help.</p></details>
-        <details><summary class="title-2">Are deposits and overdue balances included?</summary><p class="body-3 muted">No. Deposits, overdue balances, disputed charges and future rate changes need a separate adjustment.</p></details>
-        <details><summary class="title-2">Can I rely on the result as my final bill?</summary><p class="body-3 muted">No. It is an estimate from what you enter. Your agreement and the facility decide the final amount.</p></details>
-      </div>
-    </section>
-
-
-    <section class="wrap block reveal">
-      <div class="section-heading"><h2 class="heading-3">Get ready for the final trip</h2><p class="body-3 muted"><a href="./resources/">Free moving resources</a> to collect your quotes and finish the rental.</p></div>
-      <div class="guide-grid">
-        <a class="card link-card" href="./resources/move-out-checklist/"><h3 class="title-1">Move-out checklist</h3><p class="body-3 muted">Keep track of notice, loading and account closure.</p><span class="button-sm">Print the checklist</span></a>
-        <a class="card link-card" href="./resources/facility-message/"><h3 class="title-1">Facility message template</h3><p class="body-3 muted">Ask for the dates and final amounts before you book.</p><span class="button-sm">Copy the template</span></a>
-        <a class="card link-card" href="./resources/truck-cost-worksheet/"><h3 class="title-1">Truck-cost worksheet</h3><p class="body-3 muted">Include mileage, fuel, tax, equipment and help.</p><span class="button-sm">Compare complete quotes</span></a>
-      </div>
-    </section>
-
-    <section class="wrap closing reveal">
-      <h2 class="heading-3">Check your dates before you book</h2>
-      <p class="body-3 muted">It is free, needs no account and keeps your entries on your device.</p>
-      <a class="button button-md" href="#planner">Compare my costs<svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="40" y1="128" x2="216" y2="128"/><polyline points="144 56 216 128 144 200"/></svg></a>
+        <details class="dash-card advice" id="tips">
+          <summary class="card-head"><span class="phase-art" aria-hidden="true"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><path class="i-soft i-line" d="M80 24 C64 14 38 14 22 20 V84 C38 78 64 78 80 88 Z"/><path class="i-paper i-line" d="M80 24 C96 14 122 14 138 20 V84 C122 78 96 78 80 88 Z"/><line class="i-line" x1="34" y1="36" x2="66" y2="32"/><line class="i-line" x1="34" y1="50" x2="66" y2="46"/><line class="i-line" x1="94" y1="32" x2="126" y2="36"/><line class="i-line" x1="94" y1="46" x2="126" y2="50"/><line class="i-line" x1="94" y1="60" x2="116" y2="62"/></svg></span><span><span class="heading-6">Advice before you book</span><span class="caption-2 muted">Tips, comparison tables, notice rules and common questions</span></span></summary>
+          <div class="tip-grid">
+            <article class="tip"><span class="card-icon"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="40" width="176" height="176" rx="8"/><line x1="176" y1="24" x2="176" y2="56"/><line x1="80" y1="24" x2="80" y2="56"/><line x1="40" y1="88" x2="216" y2="88"/></svg></span><h3 class="title-2">Count bills, not just quotes</h3><p class="body-6 muted">A cheaper move that finishes after the renewal date adds a full month of rent. Compare totals, not transport prices.</p><a class="body-5" href="/guides/truck-or-car/">Truck or car trips?</a></article>
+            <article class="tip"><span class="card-icon"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M96,192a32,32,0,0,0,64,0"/><path d="M56,104a72,72,0,0,1,144,0c0,35.8,8.3,64.6,14.9,76a8,8,0,0,1-6.9,12H48a8,8,0,0,1-6.9-12C47.7,168.6,56,139.8,56,104Z"/></svg></span><h3 class="title-2">Give notice early</h3><p class="body-6 muted">An empty unit can keep billing until the notice period ends. Ask the facility how they want notice and get it in writing.</p><a class="body-5" href="/guides/move-out-notice/">The notice deadline</a></article>
+            <article class="tip"><span class="card-icon"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M72,40H184a8,8,0,0,1,5.7,13.7L128,128,66.3,53.7A8,8,0,0,1,72,40Z"/><path d="M72,216H184a8,8,0,0,0,5.7-13.7L128,128,66.3,202.3A8,8,0,0,0,72,216Z"/></svg></span><h3 class="title-2">Waiting must pay for itself</h3><p class="body-6 muted">Another month only makes sense if the later move saves more than the extra rent.</p><a class="body-5" href="/guides/another-month/">One more month?</a></article>
+          </div>
+          <h3 class="title-1 tips-title">Ways to empty a unit</h3>
+          <div class="table-scroll"><table class="compact-table"><thead><tr><th>Option</th><th>Cost driven by</th><th>Speed</th><th>Best when</th></tr></thead><tbody>
+            <tr><td>Car trips</td><td>Fuel, tolls, number of trips</td><td>Slowest</td><td>Small unit, bill weeks away</td></tr>
+            <tr><td>Rental truck</td><td>Day rate, mileage, fuel, tax, coverage</td><td>Usually one day</td><td>You can drive it and must beat a bill</td></tr>
+            <tr><td>Lifting help</td><td>Hours, helpers, access fees</td><td>Booked by the hour</td><td>Heavy items or no helpers</td></tr>
+            <tr><td>Moving container</td><td>Size, distance, storage days</td><td>Set by the company</td><td>Going to another city or state</td></tr>
+            <tr><td>Junk removal</td><td>Volume and item type</td><td>Often within days</td><td>Items not worth moving</td></tr>
+          </tbody></table></div>
+          <h3 class="title-1 tips-title">Published notice rules</h3>
+          <div class="table-scroll"><table class="compact-table"><thead><tr><th>Operator</th><th>Notice they ask for</th><th>Source</th></tr></thead><tbody>
+            <tr><td>Public Storage</td><td>At least 7 days before moving out</td><td><a href="https://help.publicstorage.com/rent-a-unit/rental-faqs/zzz-Vacating_Your_Storage_Unit_(Moving_Out)">Move-out instructions</a></td></tr>
+            <tr><td>Extra Space</td><td>15 days written or 10 days verbal</td><td><a href="https://www.extraspace.com/self-storage/faq/whats-the-process-for-moving-out/">Move-out FAQ</a></td></tr>
+          </tbody></table></div>
+          <p class="caption-2 muted">Reviewed November 25, 2026. Your agreement decides. Clear Unit Plan is independent of storage operators and moving companies.</p>
+          <h3 class="title-1 tips-title">Free tools</h3>
+          <ul class="tool-links body-5"><li><a href="./resources/move-out-checklist/">Move-out checklist</a></li><li><a href="./resources/facility-message/">Facility message template</a></li><li><a href="./resources/truck-cost-worksheet/">Truck-cost worksheet</a></li><li><a href="./guides/">All guides</a></li></ul>
+          <h3 class="title-1 tips-title">Common questions</h3>
+          <div class="faq">
+            <details><summary class="title-3">Where do my entries go?</summary><p class="body-6 muted">They stay on your device. They are not sent to us, added to the page address or saved after you reload.</p></details>
+            <details><summary class="title-3">How is extra rent estimated?</summary><p class="body-6 muted">A full monthly charge is counted for each renewal on or before the later of your finish date and your notice end date.</p></details>
+            <details><summary class="title-3">What if my facility prorates or refunds rent?</summary><p class="body-6 muted">Ask for the final amount and enter it as the confirmed rent amount for that plan.</p></details>
+            <details><summary class="title-3">Are deposits and overdue balances included?</summary><p class="body-6 muted">No. Deposits, overdue balances, disputed charges and future rate changes need a separate adjustment.</p></details>
+            <details><summary class="title-3">Can I rely on the result as my final bill?</summary><p class="body-6 muted">No. It is an estimate from what you enter. Your agreement and the facility decide the final amount.</p></details>
+          </div>
+          <p class="body-6 muted">Still unsure? Ask other renters in the <a href="./community/">community</a>.</p>
+        </details>
+      </section>
     </section>
   </main>
 
