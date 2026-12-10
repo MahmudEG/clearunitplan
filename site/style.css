@@ -407,6 +407,8 @@ a.forum-card:hover{background:var(--mint);border-color:var(--green)}
 .step-ill{width:100%;height:auto;max-height:112px;padding:var(--s100);border-radius:8px;background:var(--soft)}
 .journey-steps li+li .journey-card::before{content:'';position:absolute;left:calc(-1 * var(--s200));top:64px;width:var(--s200);border-top:2px dashed var(--field)}
 .learn{padding-bottom:var(--s600)}
+.home-answer{display:grid;gap:var(--s100);margin-top:var(--s400);padding:var(--s300);border:1px solid var(--green);border-radius:12px;background:var(--mint)}
+.home-answer p{margin:0}
 .step .caption-2{margin-left:var(--s75)}
 .step.sub .step-number{width:24px;height:24px;font-size:12px;line-height:16px;background:var(--mint);color:var(--green)}
 .result-step{margin-top:var(--s400);margin-bottom:0;scroll-margin-top:var(--s900)}
