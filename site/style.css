@@ -736,3 +736,8 @@ a.forum-card:hover{background:var(--mint);border-color:var(--green)}
   .workspace{display:block}
 }
 .answer-band .home-answer{margin:0 0 var(--s300)}
+/* Basic and Advanced calculator modes. Without JavaScript every field shows. */
+.mode-switch{display:flex;gap:var(--s100);margin-top:var(--s200)}
+.mode-switch .chip{flex:1}
+.mode-note{margin:var(--s100) 0 0}
+#plan-form[data-mode="basic"] [data-advanced]{display:none}

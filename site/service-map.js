@@ -131,3 +131,21 @@ export function parseOverpass(json, category = 'storage') {
   }
   return list;
 }
+
+// Links that open a place in a map app. Only the place's own name and position are sent, never the visitor's pin.
+// Android's geo: link lets the visitor pick any installed map app; Apple devices open Apple Maps; others open Google Maps.
+export function mapAppLinks({lat, lng, name}) {
+  const ll = `${lat},${lng}`;
+  return {
+    google:`https://www.google.com/maps/search/?api=1&query=${ll}`,
+    apple:`https://maps.apple.com/?ll=${ll}&q=${encodeURIComponent(name || 'Place')}`,
+    geo:`geo:${ll}?q=${ll}(${encodeURIComponent(name || 'Place')})`
+  };
+}
+
+export function mapAppUrl(place, userAgent = '') {
+  const links = mapAppLinks(place);
+  if (/Android/i.test(userAgent)) return links.geo;
+  if (/iPhone|iPad|iPod|Macintosh/i.test(userAgent)) return links.apple;
+  return links.google;
+}

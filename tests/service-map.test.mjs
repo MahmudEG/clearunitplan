@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {haversineKm, parseQuoteCents, formatCents, formatMiles, rankFacilities, overpassQuery, parseOverpass} from '../site/service-map.js';
+import {haversineKm, parseQuoteCents, formatCents, formatMiles, rankFacilities, overpassQuery, parseOverpass, mapAppLinks, mapAppUrl} from '../site/service-map.js';
 
 const austin = {lat:30.2672, lng:-97.7431};
 const dallas = {lat:32.7767, lng:-96.797};
@@ -96,4 +96,15 @@ test('each service type has its own lookup and keeps look-alikes out', async () 
     {osm_type:'way', osm_id:8, lat:'30.3', lon:'-97.7', category:'highway', type:'service', name:'Donation Drop-off'}
   ], 'donation');
   assert.deepEqual(donation.map(item => item.name), ['Goodwill']);
+});
+
+test('map app links open the place in the visitor map app', () => {
+  const place = {lat:30.2672, lng:-97.7431, name:'Lake & Co Storage'};
+  const links = mapAppLinks(place);
+  assert.equal(links.google, 'https://www.google.com/maps/search/?api=1&query=30.2672,-97.7431');
+  assert.equal(links.apple, 'https://maps.apple.com/?ll=30.2672,-97.7431&q=Lake%20%26%20Co%20Storage');
+  assert.equal(links.geo, 'geo:30.2672,-97.7431?q=30.2672,-97.7431(Lake%20%26%20Co%20Storage)');
+  assert.equal(mapAppUrl(place, 'Mozilla/5.0 (Linux; Android 14)'), links.geo);
+  assert.equal(mapAppUrl(place, 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)'), links.apple);
+  assert.equal(mapAppUrl(place, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'), links.google);
 });

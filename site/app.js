@@ -52,6 +52,30 @@ includeLater.addEventListener('change', syncLaterOption);
 window.addEventListener('pageshow', syncLaterOption);
 syncLaterOption();
 
+// Basic mode hides the notice, billing-day, extra-charge, confirmed-rent and later-move fields.
+// Switching to Basic resets those hidden fields to neutral values so nothing unseen changes the result.
+const modeButtons = [...document.querySelectorAll('[data-mode]')].filter(button => button.tagName === 'BUTTON');
+const modeNote = document.querySelector('[data-mode-note]');
+const isBasic = () => form.dataset.mode === 'basic';
+function resetAdvanced() {
+  const values = {today:today(), noticeDays:'0', noticeDate:today(), billingDay:'', carOther:'0', truckOther:'0', laterOther:'0', carRent:'', truckRent:'', laterRent:''};
+  for (const [name, value] of Object.entries(values)) form.elements[name].value = value;
+  includeLater.checked = false;
+  syncLaterOption();
+}
+function setMode(mode) {
+  form.dataset.mode = mode;
+  for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  modeNote.textContent = mode === 'basic'
+    ? 'Basic counts from today with no notice period, no extra exit charges and two plans. Choose Advanced for notice rules, extra charges, confirmed rent and a later move.'
+    : 'Advanced adds the notice period, billing day, other exit charges, confirmed rent and an optional later move.';
+  if (mode === 'basic') {
+    resetAdvanced();
+    if (shown) form.dispatchEvent(new Event('input'));
+  }
+}
+for (const button of modeButtons) button.addEventListener('click', () => setMode(button.dataset.mode));
+
 // What to book for the cheapest plan, and what to compare between providers.
 const bookingAdvice = {
   'Car trips': {
@@ -218,12 +242,15 @@ example.addEventListener('click', () => {
   };
   for (const [name, value] of Object.entries(values)) form.elements[name].value = value;
   form.elements.fullMonth.checked = true;
-  includeLater.checked = true;
+  // Basic mode shows the two default plans; Advanced adds the later move.
+  includeLater.checked = !isBasic();
   syncLaterOption();
   form.requestSubmit();
 });
 
 // Keep native form submission disabled until the local handler is in place.
+setMode('basic');
+for (const element of [modeButtons[0].parentElement, modeNote]) element.hidden = false;
 document.querySelector('#compare').disabled = false;
 example.disabled = false;
 document.querySelector('#planner-loading').hidden = true;
