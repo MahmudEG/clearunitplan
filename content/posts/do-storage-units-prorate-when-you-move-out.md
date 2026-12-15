@@ -1,6 +1,6 @@
 ---
 title: Do storage units prorate rent when you move out?
-description: Some rentals charge the full month even if you leave early. How to check yours before you pick a moving date.
+description: Many storage units charge a full month even if you leave early. How Public Storage handles it and how to check your own rental before you pick a date.
 date: 2026-12-05
 draft: false
 ---

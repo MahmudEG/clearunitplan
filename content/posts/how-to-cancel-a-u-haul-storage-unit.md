@@ -1,6 +1,6 @@
 ---
 title: How to cancel a U-Haul storage unit
-description: Empty and clean the unit, take your lock, then tell U-Haul you have left, online or in person. A checklist for US renters.
+description: U-Haul usually needs no notice but does not prorate. Empty and clean the unit, take your lock, then report your move-out online or in person.
 date: 2026-12-08
 draft: false
 ---

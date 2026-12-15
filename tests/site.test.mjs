@@ -46,9 +46,9 @@ test('build emits linked pages, sitemap and canonical domain without ad placehol
   assert.doesNotMatch(menu, /guides|find-services/);
   assert.doesNotMatch((await readFile('dist/guides/index.html', 'utf8')).match(/<nav id="menu"[^]*?<\/nav>/)[0], /Moving guides|Find services/);
   assert.match(homepage, /<p id="planner-loading"[^>]*>/);
-  // The main menu shows only the planner. The community page is linked from the footer and stays out of search until the forum opens.
+  // The menu and footer show neither the blog nor the community. The community page stays out of search until the forum opens.
   assert.doesNotMatch(menu, /community|blog/);
-  assert.match(homepage, /href="\/community\/">Community</);
+  assert.doesNotMatch(homepage.match(/<footer[^]*<\/footer>/)[0], /\/community\/|\/blog\//);
   // Basic and Advanced modes: advanced-only fields are marked, and the map sits right after the results.
   assert.match(homepage, /data-mode="basic"[^]*data-mode="advanced"/);
   for (const name of ['noticeDays', 'noticeDate', 'carOther', 'truckOther']) assert.match(homepage, new RegExp(`<label data-advanced>[^<]*<input name="${name}"`));
@@ -78,6 +78,8 @@ test('pages carry valid structured data and related links', async () => {
   assert.match(guide.html, /<div class="answer"><p class="caption-3">Short answer<\/p>/);
   assert.match(guide.html, /"@type":"Article"[^<]*"datePublished":"2026-11-25"/);
   assert.match(await readFile('dist/sitemap.xml', 'utf8'), /guides\/move-out-notice\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+  assert.equal((sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, (sitemap.match(/<loc>/g) || []).length, 'every sitemap URL has a lastmod date');
 });
 
 test('the committed site shows no provider and no paid link', async () => {
@@ -86,13 +88,13 @@ test('the committed site shows no provider and no paid link', async () => {
   assert.ok(!/data-referral|rel="sponsored|<!--referrals|Neighbor|Penske/.test(html));
 });
 
-test('a published post gets a page, menu link, sitemap date and structured data', async () => {
+test('a published post gets a page, sitemap date and structured data', async () => {
   try {
     execFileSync(process.execPath, ['scripts/build.mjs'], {env:{...process.env, BLOG_DIR:'tests/fixtures/posts', BLOG_DRAFTS:''}});
     const read = file => readFile(resolve('dist', file), 'utf8');
-    assert.match(await read('index.html'), /href="\/blog\/">Blog</);
-    assert.match(await read('guides/index.html'), /href="\/blog\/">Blog</);
-    assert.doesNotMatch((await read('guides/index.html')).match(/<nav id="menu"[^]*?<\/nav>/)[0], /blog/);
+    // Posts publish at their own addresses but are not linked from the menu or footer.
+    assert.doesNotMatch(await read('index.html'), /href="\/blog\/">Blog</);
+    assert.doesNotMatch(await read('guides/index.html'), /href="\/blog\/">Blog</);
     assert.match(await read('blog/index.html'), /First test post/);
     const html = await read('blog/first-test-post/index.html');
     assert.match(html, /"@type":"BlogPosting"/);
