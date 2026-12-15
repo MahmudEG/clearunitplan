@@ -19,14 +19,6 @@ const blog = blogPages(await readPosts(resolve(root, process.env.BLOG_DIR || 'co
 pages.push(...blog);
 const community = readCommunity(JSON.parse(await readFile(resolve(root, 'content/community.json'), 'utf8')));
 pages.push(communityPage(community));
-const blogLink = blog.length ? '<a class="title-4" href="/blog/">Blog</a>' : '';
-if (blog.length) {
-  const home = resolve(output, 'index.html');
-  const communityLink = '<a class="title-4" href="./community/">Community</a>';
-  const html = await readFile(home, 'utf8');
-  if (!html.includes(communityLink)) throw new Error('Homepage menu changed: cannot add the Blog link');
-  await writeFile(home, html.replace(communityLink, '<a class="title-4" href="./blog/">Blog</a>' + communityLink));
-}
 // Contact email for the About page. Leave empty until the address receives mail; the page then lists GitHub issues only.
 const contactEmail = '';
 const issues = "<a href='https://github.com/MahmudEG/clearunitplan/issues'>open a public issue in the project repository</a>";
@@ -51,8 +43,9 @@ function header(path) {
     const current = href !== '/' && (path + '/').startsWith(href.slice(1)) ? ' aria-current="page"' : '';
     return `<a class="title-4" href="${href}"${current}>${name}</a>`;
   };
-  return `<a class="skip button-sm" href="#content">Skip to content</a><header class="site-header"><div class="navbar">${brand}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button><nav id="menu" class="menu" aria-label="Main">${link('/', 'Planner')}${blogLink && link('/blog/', 'Blog')}${link('/community/', 'Community')}</nav></div></header>`;
+  return `<a class="skip button-sm" href="#content">Skip to content</a><header class="site-header"><div class="navbar">${brand}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button><nav id="menu" class="menu" aria-label="Main">${link('/', 'Planner')}</nav></div></header>`;
 }
+// The main menu shows only the planner. The blog and community stay reachable from the footer.
 // One footer for every page. The analytics settings button is added to its nav.
 const column = (title, links) => `<div class="footer-col"><p class="title-4">${title}</p>${links.map(([href, name]) => `<a class="body-6" href="${href}">${name}</a>`).join('')}</div>`;
 const footer = `<footer class="footer"><div class="wrap footer-grid"><div class="footer-brand">${brand}<p class="body-6 muted">Compare car trips, a rental truck and a later move before your next storage bill.</p></div>${column('Plan', [['/#planner', 'Move-out planner'], ['/#near-you', 'Find places near you'], ['/#tips', 'Advice'], ['/method/', 'How it works']])}${column('Learn', [['/guides/', 'Guides'], ['/resources/', 'Free resources'], ...(blog.length ? [['/blog/', 'Blog']] : []), ['/community/', 'Community']])}</div><div class="wrap footer-base"><p class="caption-2 muted">Estimates in US dollars. Confirm your rental terms and final bill with the facility.</p><nav aria-label="Footer"><a class="body-5" href="/about/">About and contact</a><a class="body-5" href="/privacy/">Privacy</a><a class="body-5" href="/terms/">Terms</a></nav></div></footer>`;

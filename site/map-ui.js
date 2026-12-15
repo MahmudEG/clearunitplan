@@ -1,7 +1,7 @@
-// "Near you" on the dashboard. Nothing contacts OpenStreetMap until the visitor enters a place and asks,
-// or chooses Load map. The place, pin and prices are never sent to analytics, saved or added to the URL.
+// "Near you" on the dashboard. The map loads with the page, showing the whole US. Places are searched only after
+// the visitor enters a place or drops a pin. The place, pin and prices are never sent to analytics, saved or added to the URL.
 import {CATEGORIES, rankFacilities, overpassQuery, parseOverpass, parseNominatim, viewbox, withinRadius, haversineKm,
-  parseQuoteCents, formatCents, formatMiles, KM_PER_MILE} from './service-map.js?v=20261209-dash1';
+  parseQuoteCents, formatCents, formatMiles, KM_PER_MILE, mapAppLinks, mapAppUrl} from './service-map.js?v=20261215-maps1';
 
 const root = document.getElementById('storage-map');
 const $ = id => document.getElementById(id);
@@ -115,7 +115,7 @@ function overpass(query, signal) {
 function start() {
   loading ??= (async () => {
     els.load.disabled = true;
-    L = await loadLeaflet();
+    L ??= await loadLeaflet();
     els.start.hidden = true;
     els.layout.hidden = false;
     map = L.map(els.canvas, {center:US_CENTER, zoom:4, scrollWheelZoom:false});
@@ -296,11 +296,9 @@ function card(row, index) {
     render();
     els.selected.focus();
   });
-  const show = node('button', {type:'button', className:'text-link body-5', textContent:'Show on map'});
-  show.addEventListener('click', () => {
-    map.setView(row, Math.max(map.getZoom(), 14));
-    markers.get(row.id)?.openPopup();
-  });
+  // Opens the place in the visitor's map app: a chooser on Android, Apple Maps on Apple devices, Google Maps elsewhere.
+  const show = mapAppLink(mapAppUrl(row, navigator.userAgent), 'Open in Maps', 'text-link body-5');
+  show.setAttribute('aria-label', `Open ${row.name} in a map app`);
   return node('li', {className:'map-card' + (index === 0 ? ' is-top' : '')},
     node('p', {className:'caption-3 map-card-label', textContent:label}),
     node('p', {className:'title-3', textContent:row.name}),
@@ -309,6 +307,13 @@ function card(row, index) {
       node('div', {}, node('dt', {className:'caption-2 muted', textContent:'Distance'}), node('dd', {className:'body-4', textContent:formatMiles(row.distanceKm)})),
       node('div', {}, node('dt', {className:'caption-2 muted', textContent:'Price'}), node('dd', {className:'body-4', textContent:hasQuote ? formatCents(row.quoteCents) : 'Add later'}))),
     node('div', {className:'map-card-actions'}, select, show));
+}
+
+function mapAppLink(href, text, className = '') {
+  const link = node('a', {href, textContent:text, className});
+  // geo: links hand off to an installed app; web map links open in a new tab so the planner stays open.
+  if (href.startsWith('https:')) Object.assign(link, {target:'_blank', rel:'noopener'});
+  return link;
 }
 
 function priceRow(row) {
@@ -336,7 +341,10 @@ function renderSelected(rows) {
   const row = rows.find(item => item.id === selectedId);
   els.selected.hidden = !row;
   if (!row) return;
-  const osm = node('a', {href:`https://www.openstreetmap.org/${row.id}`, textContent:'View on OpenStreetMap', rel:'noopener'});
+  const links = mapAppLinks(row);
+  const osm = node('a', {href:`https://www.openstreetmap.org/${row.id}`, textContent:'OpenStreetMap', rel:'noopener'});
+  const google = mapAppLink(links.google, 'Google Maps');
+  const apple = mapAppLink(links.apple, 'Apple Maps');
   const site = row.website ? node('a', {href:row.website, textContent:'Website', rel:'nofollow noopener'}) : null;
   const advice = {
     storage:'Ask for the move-in total including fees, insurance and the rate after any promotion.',
@@ -349,7 +357,7 @@ function renderSelected(rows) {
     node('p', {className:'title-2', textContent:row.name}),
     node('p', {className:'caption-2 muted', textContent:[formatMiles(row.distanceKm) + ' away', row.address].filter(Boolean).join(' · ')}),
     node('p', {className:'body-6', textContent:advice}),
-    node('p', {className:'map-links body-5'}, osm, site));
+    node('p', {className:'map-links body-5'}, node('span', {className:'muted', textContent:'Open in'}), google, apple, osm, site));
 }
 
 function setCategory(next, {byVisitor}) {
@@ -382,4 +390,5 @@ if (root) {
   els.weight.addEventListener('input', () => origin && render());
   root.hidden = false;
   document.getElementById('storage-map-fallback')?.remove();
+  start().catch(() => status('The map could not load. Check your connection and try again.', 'error'));
 }

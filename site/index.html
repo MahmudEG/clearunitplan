@@ -21,12 +21,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="./style.css?v=20261210-dash4">
+  <link rel="stylesheet" href="./style.css?v=20261215-modes1">
   <script type="module" src="./ui.js"></script>
   <script type="module" src="./analytics.js?v=20261125-settings1"></script>
-  <script type="module" src="./app.js?v=20261209-dash1"></script>
+  <script type="module" src="./app.js?v=20261215-modes1"></script>
   <script type="module" src="./journey.js?v=20261209-dash1"></script>
-  <script type="module" src="./map-ui.js?v=20261209-dash1"></script>
+  <script type="module" src="./map-ui.js?v=20261215-maps1"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://clearunitplan.com/#organization","name":"Clear Unit Plan","url":"https://clearunitplan.com/","logo":"https://clearunitplan.com/favicon.svg"},{"@type":"WebSite","@id":"https://clearunitplan.com/#website","name":"Clear Unit Plan","url":"https://clearunitplan.com/","inLanguage":"en-US","publisher":{"@id":"https://clearunitplan.com/#organization"}},{"@type":"WebApplication","@id":"https://clearunitplan.com/#calculator","name":"Clear Unit Plan storage move-out calculator","url":"https://clearunitplan.com/","description":"Free browser calculator that compares a rental truck, car trips and a later move-out date in US dollars. Inputs and results stay in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en-US","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://clearunitplan.com/#organization"}}]}</script>
 </head>
 <body>
@@ -37,7 +37,6 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
       <nav id="menu" class="menu" aria-label="Main">
         <a class="title-4" href="./" aria-current="page">Planner</a>
-        <a class="title-4" href="./community/">Community</a>
       </nav>
     </div>
   </header>
@@ -99,39 +98,41 @@
     <section class="wrap workspace" id="planner" aria-label="Move-out planner">
       <aside class="input-panel" aria-labelledby="inputs-title">
         <div class="panel-head"><h2 id="inputs-title" class="heading-6">Your details</h2><p class="privacy-note caption-2"><svg viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="40" y="88" width="176" height="128" rx="8"/><path d="M88,88V56a40,40,0,0,1,80,0V88"/></svg>Stays on your device</p></div>
+        <div class="mode-switch" role="group" hidden aria-label="Calculator mode"><button type="button" class="chip body-5" data-mode="basic" aria-pressed="true">Basic</button><button type="button" class="chip body-5" data-mode="advanced" aria-pressed="false">Advanced</button></div>
+        <p class="caption-2 muted mode-note" data-mode-note hidden>Basic counts from today with no notice period, no extra exit charges and two plans. Choose Advanced for notice rules, extra charges, confirmed rent and a later move.</p>
         <p id="planner-loading" class="body-4">The calculator needs JavaScript. If the form stays disabled, use the <a href="/resources/truck-cost-worksheet/">truck-cost worksheet</a> and <a href="/guides/truck-or-car/">worked comparison</a>.</p>
         <form id="plan-form">
           <p class="step sub title-3"><span class="step-number body-4" aria-hidden="true">1</span>Rental terms</p>
           <fieldset class="panel"><legend class="title-1">Storage and notice</legend><div class="fields">
-            <label>Compare costs from<input name="today" type="date" required><span>Money already paid before this date is excluded.</span></label>
+            <label data-advanced>Compare costs from<input name="today" type="date" required><span>Money already paid before this date is excluded.</span></label>
             <label>Next unpaid renewal<input name="renewal" type="date" required><span>Use your billing date, including an unpaid bill due today.</span></label>
             <label>Monthly rent and required fees ($)<input name="monthly" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="145.00" required><span>Include protection or insurance you must pay.</span></label>
-            <label>Required notice (days)<input name="noticeDays" type="number" inputmode="numeric" min="0" max="365" step="1" value="0" required><span>Check the agreement or ask the facility.</span></label>
-            <label>Notice given or planned date<input name="noticeDate" type="date" required><span>Charges can continue until the notice period ends.</span></label>
+            <label data-advanced>Required notice (days)<input name="noticeDays" type="number" inputmode="numeric" min="0" max="365" step="1" value="0" required><span>Check the agreement or ask the facility.</span></label>
+            <label data-advanced>Notice given or planned date<input name="noticeDate" type="date" required><span>Charges can continue until the notice period ends.</span></label>
           </div>
-          <details><summary class="button-sm">Does your next bill fall in a shorter month?</summary><label>Regular billing day (optional)<input name="billingDay" type="number" inputmode="numeric" min="1" max="31" step="1"><span>For example, enter 31 if your February bill falls on the 28th but your agreement bills on the 31st in longer months. Otherwise leave this blank.</span></label></details>
+          <details data-advanced><summary class="button-sm">Does your next bill fall in a shorter month?</summary><label>Regular billing day (optional)<input name="billingDay" type="number" inputmode="numeric" min="1" max="31" step="1"><span>For example, enter 31 if your February bill falls on the 28th but your agreement bills on the 31st in longer months. Otherwise leave this blank.</span></label></details>
           <label class="check"><input name="fullMonth" type="checkbox" required><span>I am comparing full monthly charges due on the renewal date. I will enter a rent amount confirmed by the facility for any option with different billing or refunds.</span></label></fieldset>
           <p class="step sub title-3"><span class="step-number body-4" aria-hidden="true">2</span>Moving options</p>
           <div class="option-grid">
             <fieldset class="panel"><legend class="title-1">Car trips</legend>
               <label>Date you can finish every trip<input name="carDate" type="date" required></label>
               <label>All trips combined ($)<input name="carTransport" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="48.00" required><span>Include fuel, tolls and any helper costs.</span></label>
-              <label>Other exit charges ($)<input name="carOther" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="0" required></label>
-              <details><summary class="button-sm">Use a confirmed rent amount</summary><label>Confirmed extra rent minus refunds ($)<input name="carRent" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="Calculated rent"><span>Use only a total confirmed by your facility. Refunds larger than extra rent need a separate comparison.</span></label></details>
+              <label data-advanced>Other exit charges ($)<input name="carOther" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="0" required></label>
+              <details data-advanced><summary class="button-sm">Use a confirmed rent amount</summary><label>Confirmed extra rent minus refunds ($)<input name="carRent" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="Calculated rent"><span>Use only a total confirmed by your facility. Refunds larger than extra rent need a separate comparison.</span></label></details>
             </fieldset>
             <fieldset class="panel"><legend class="title-1">Rental truck</legend>
               <label>Date you can finish the move<input name="truckDate" type="date" required></label>
               <label>Total truck and moving cost ($)<input name="truckTransport" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="95.00" required><span>Include mileage, fuel, tax, coverage and help.</span></label>
-              <label>Other exit charges ($)<input name="truckOther" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="0" required></label>
-              <details><summary class="button-sm">Use a confirmed rent amount</summary><label>Confirmed extra rent minus refunds ($)<input name="truckRent" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="Calculated rent"><span>Use the facility total for this finish date.</span></label></details>
+              <label data-advanced>Other exit charges ($)<input name="truckOther" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="0" required></label>
+              <details data-advanced><summary class="button-sm">Use a confirmed rent amount</summary><label>Confirmed extra rent minus refunds ($)<input name="truckRent" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="Calculated rent"><span>Use the facility total for this finish date.</span></label></details>
             </fieldset>
-            <fieldset class="panel"><legend class="title-1">Move later</legend>
+            <fieldset class="panel" data-advanced><legend class="title-1">Move later</legend>
               <label class="check"><input name="includeLater" type="checkbox" aria-controls="later-fields"><span>Include a later move</span></label>
               <fieldset id="later-fields" class="later-fields" aria-label="Later move costs and date" hidden disabled>
                 <label>Date you can finish the later move<input name="laterDate" type="date" required></label>
                 <label>Eventual moving cost ($)<input name="laterTransport" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="48.00" required><span>Include the transport you will still need later.</span></label>
-                <label>Other exit charges ($)<input name="laterOther" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="0" required></label>
-                <details><summary class="button-sm">Use a confirmed rent amount</summary><label>Confirmed extra rent minus refunds ($)<input name="laterRent" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="Calculated rent"><span>Use the facility total for this finish date.</span></label></details>
+                <label data-advanced>Other exit charges ($)<input name="laterOther" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" value="0" required></label>
+                <details data-advanced><summary class="button-sm">Use a confirmed rent amount</summary><label>Confirmed extra rent minus refunds ($)<input name="laterRent" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="Calculated rent"><span>Use the facility total for this finish date.</span></label></details>
               </fieldset>
             </fieldset>
           </div>
@@ -159,20 +160,13 @@
         <div id="empty" class="empty dash-card"><span class="phase-art" aria-hidden="true"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><line class="i-line" x1="24" y1="86" x2="136" y2="86"/><rect class="i-soft i-line bar-grow" x="34" y="30" width="24" height="56" rx="4"/><rect class="i-green bar-grow" x="68" y="58" width="24" height="28" rx="4"/><rect class="i-soft i-line bar-grow" x="102" y="16" width="24" height="70" rx="4"/><circle class="i-paper i-line" cx="80" cy="40" r="11"/><polyline class="i-line" points="74 40 78 44 86 36"/></svg></span><h3 class="heading-6">Your comparison appears here</h3><p class="body-6 muted">Fill in your details on the left, or try the example to see a full dashboard.</p><div class="empty-preview" aria-hidden="true"><span></span><span></span><span></span></div></div>
         <section id="results" class="results" aria-labelledby="result-title" tabindex="-1" hidden><div id="result-content"></div><div class="result-actions"><button type="button" class="button secondary button-sm" id="print">Print my comparison</button></div></section>
 
-        <section class="dash-card matches" id="matches" aria-labelledby="matches-title">
-          <div class="card-head"><span class="phase-art" aria-hidden="true"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><rect class="i-paper i-line" x="16" y="38" width="66" height="40" rx="4"/><path class="i-paper i-line" d="M82 50 H100 L112 64 V78 H82 Z"/><circle class="i-green" cx="34" cy="80" r="8"/><circle class="i-green" cx="98" cy="80" r="8"/><circle class="i-track" cx="130" cy="34" r="20"/><circle class="i-ring" cx="130" cy="34" r="20" stroke-dasharray="113 126" transform="rotate(-90 130 34)"/><text class="i-small strong" x="130" y="38" text-anchor="middle">92%</text></svg></span><div><h3 id="matches-title" class="heading-6">Suggested services</h3><p class="caption-2 muted" data-match-summary aria-live="polite">Compare your costs first. Suggestions appear here.</p></div></div>
-          <div class="match-empty"><p class="body-6 muted">Each kind of moving help gets a match score once your comparison is ready.</p></div>
-          <div class="match-list" data-match-list></div>
-          <details class="match-note"><summary class="caption-2">How the score works</summary><p class="caption-2 muted">Up to 30 points for carrying out your cheapest plan, 20 for being bookable before your finish date, 15 each for your goal and lifting help, and 10 each for distance and usual price level. Booking times and price levels are typical, not quotes. Named providers appear only after we join their program, and paid links are always labelled.</p></details>
-        </section>
-
         <section class="dash-card near-you" id="near-you" aria-labelledby="near-title">
-          <div class="card-head"><span class="phase-art" aria-hidden="true"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><path class="i-soft i-line" d="M20 24 L60 14 L100 24 L140 14 V76 L100 86 L60 76 L20 86 Z"/><line class="i-line" x1="60" y1="14" x2="60" y2="76"/><line class="i-line" x1="100" y1="24" x2="100" y2="86"/><path class="i-dash" d="M34 70 C 52 56, 70 64, 84 46"/><path class="i-green" d="M96 18 C84 18 76 27 76 37 C76 50 96 66 96 66 C96 66 116 50 116 37 C116 27 108 18 96 18 Z"/><circle class="i-paper" cx="96" cy="37" r="7"/></svg></span><div><h3 id="near-title" class="heading-6">Near you</h3><p class="caption-2 muted">Places listed in OpenStreetMap. Add the prices you get and the list ranks them by distance and price.</p></div></div>
+          <div class="card-head"><span class="phase-art" aria-hidden="true"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><path class="i-soft i-line" d="M20 24 L60 14 L100 24 L140 14 V76 L100 86 L60 76 L20 86 Z"/><line class="i-line" x1="60" y1="14" x2="60" y2="76"/><line class="i-line" x1="100" y1="24" x2="100" y2="86"/><path class="i-dash" d="M34 70 C 52 56, 70 64, 84 46"/><path class="i-green" d="M96 18 C84 18 76 27 76 37 C76 50 96 66 96 66 C96 66 116 50 116 37 C116 27 108 18 96 18 Z"/><circle class="i-paper" cx="96" cy="37" r="7"/></svg></span><div><h3 id="near-title" class="heading-6">Near you</h3><p class="caption-2 muted">Places listed in OpenStreetMap. Enter a ZIP code on the left or click the map to drop your pin. Add the prices you get and the list ranks them by distance and price.</p></div></div>
           <div class="chips" role="group" aria-label="What to find"><button type="button" class="chip body-5" data-category="storage" aria-pressed="true">Storage</button><button type="button" class="chip body-5" data-category="truck" aria-pressed="false">Truck rental</button><button type="button" class="chip body-5" data-category="movers" aria-pressed="false">Movers</button><button type="button" class="chip body-5" data-category="donation" aria-pressed="false">Donate or drop off</button></div>
           <p id="storage-map-fallback" class="caption-2 muted">The map needs JavaScript.</p>
           <div id="storage-map" class="storage-map" hidden>
-            <div id="map-start" class="map-start"><p class="body-6">Enter a ZIP code on the left and choose Show places, or load the map and click your location. Nothing contacts OpenStreetMap until you do. <a href="/privacy/#storage-map">Read what is shared</a>.</p><button id="map-load" class="button secondary button-md" type="button">Load map</button></div>
-            <div id="map-layout" class="map-layout" hidden>
+            <div id="map-start" class="map-start" hidden><p class="body-6">The map could not load. Check your connection and try again. <a href="/privacy/#storage-map">Read what is shared</a>.</p><button id="map-load" class="button secondary button-md" type="button">Load map</button></div>
+            <div id="map-layout" class="map-layout">
               <div id="map-canvas" class="map-canvas" role="region" aria-label="Map of nearby places"></div>
               <div class="map-controls"><label for="map-radius">Within<select id="map-radius"><option value="5">5 miles</option><option value="10" selected>10 miles</option><option value="25">25 miles</option></select></label><label for="map-weight">What matters more<input id="map-weight" type="range" min="0" max="100" step="10" value="50" aria-describedby="map-weight-ends"><span id="map-weight-ends" class="map-weight-ends caption-2"><span>Lower price</span><span>Shorter distance</span></span></label></div>
               <p id="map-status" class="map-status body-5" role="status" aria-live="polite"></p>
@@ -181,6 +175,13 @@
               <details id="map-all" hidden><summary class="body-5"><span>Add prices for <span id="map-count">0</span> places</span></summary><p class="caption-2 muted" id="map-price-hint">Enter the price you were quoted. The ranking updates as you type.</p><ul id="map-list" class="map-list"></ul></details>
             </div>
           </div>
+        </section>
+
+        <section class="dash-card matches" id="matches" aria-labelledby="matches-title">
+          <div class="card-head"><span class="phase-art" aria-hidden="true"><svg class="step-ill" viewBox="0 0 160 100" aria-hidden="true"><rect class="i-paper i-line" x="16" y="38" width="66" height="40" rx="4"/><path class="i-paper i-line" d="M82 50 H100 L112 64 V78 H82 Z"/><circle class="i-green" cx="34" cy="80" r="8"/><circle class="i-green" cx="98" cy="80" r="8"/><circle class="i-track" cx="130" cy="34" r="20"/><circle class="i-ring" cx="130" cy="34" r="20" stroke-dasharray="113 126" transform="rotate(-90 130 34)"/><text class="i-small strong" x="130" y="38" text-anchor="middle">92%</text></svg></span><div><h3 id="matches-title" class="heading-6">Suggested services</h3><p class="caption-2 muted" data-match-summary aria-live="polite">Compare your costs first. Suggestions appear here.</p></div></div>
+          <div class="match-empty"><p class="body-6 muted">Each kind of moving help gets a match score once your comparison is ready.</p></div>
+          <div class="match-list" data-match-list></div>
+          <details class="match-note"><summary class="caption-2">How the score works</summary><p class="caption-2 muted">Up to 30 points for carrying out your cheapest plan, 20 for being bookable before your finish date, 15 each for your goal and lifting help, and 10 each for distance and usual price level. Booking times and price levels are typical, not quotes. Named providers appear only after we join their program, and paid links are always labelled.</p></details>
         </section>
 
         <details class="dash-card advice" id="tips">

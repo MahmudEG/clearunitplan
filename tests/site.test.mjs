@@ -46,8 +46,13 @@ test('build emits linked pages, sitemap and canonical domain without ad placehol
   assert.doesNotMatch(menu, /guides|find-services/);
   assert.doesNotMatch((await readFile('dist/guides/index.html', 'utf8')).match(/<nav id="menu"[^]*?<\/nav>/)[0], /Moving guides|Find services/);
   assert.match(homepage, /<p id="planner-loading"[^>]*>/);
-  // The community page is linked from the menu but stays out of search until the forum opens.
-  assert.match(homepage, /href="\.\/community\/">Community</);
+  // The main menu shows only the planner. The community page is linked from the footer and stays out of search until the forum opens.
+  assert.doesNotMatch(menu, /community|blog/);
+  assert.match(homepage, /href="\/community\/">Community</);
+  // Basic and Advanced modes: advanced-only fields are marked, and the map sits right after the results.
+  assert.match(homepage, /data-mode="basic"[^]*data-mode="advanced"/);
+  for (const name of ['noticeDays', 'noticeDate', 'carOther', 'truckOther']) assert.match(homepage, new RegExp(`<label data-advanced>[^<]*<input name="${name}"`));
+  assert.ok(dashboard.indexOf('id="results"') < dashboard.indexOf('id="near-you"') && dashboard.indexOf('id="near-you"') < dashboard.indexOf('id="matches"'));
   assert.match(await readFile('dist/community/index.html', 'utf8'), /name="robots" content="noindex"/);
   assert.doesNotMatch(await readFile('dist/sitemap.xml', 'utf8'), /community/);
 });
@@ -85,8 +90,9 @@ test('a published post gets a page, menu link, sitemap date and structured data'
   try {
     execFileSync(process.execPath, ['scripts/build.mjs'], {env:{...process.env, BLOG_DIR:'tests/fixtures/posts', BLOG_DRAFTS:''}});
     const read = file => readFile(resolve('dist', file), 'utf8');
-    assert.match(await read('index.html'), /href="\.\/blog\/">Blog</);
+    assert.match(await read('index.html'), /href="\/blog\/">Blog</);
     assert.match(await read('guides/index.html'), /href="\/blog\/">Blog</);
+    assert.doesNotMatch((await read('guides/index.html')).match(/<nav id="menu"[^]*?<\/nav>/)[0], /blog/);
     assert.match(await read('blog/index.html'), /First test post/);
     const html = await read('blog/first-test-post/index.html');
     assert.match(html, /"@type":"BlogPosting"/);
@@ -99,13 +105,13 @@ test('a published post gets a page, menu link, sitemap date and structured data'
   }
 });
 
-test('the map ships with Leaflet, stays off until asked and is disclosed', async () => {
+test('the map ships with Leaflet, loads from the script and is disclosed', async () => {
   execFileSync(process.execPath, ['scripts/build.mjs']);
   const page = await readFile('dist/index.html', 'utf8');
   assert.match(page, /id="map-load"/);
   assert.match(page, /src="\.\/map-ui\.js\?v=/);
   assert.doesNotMatch(await readFile('dist/find-services/index.html', 'utf8'), /map-load/);
-  // No third-party map request in the page itself: the tiles and Leaflet load after Load map.
+  // No third-party map request in the HTML itself: map-ui.js loads Leaflet and the tiles.
   assert.doesNotMatch(page, /tile\.openstreetmap|nominatim|overpass-api|leaflet\.(js|css)/);
   await stat('dist/vendor/leaflet/leaflet.js');
   await stat('dist/vendor/leaflet/leaflet.css');
