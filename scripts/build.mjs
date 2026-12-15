@@ -45,10 +45,10 @@ function header(path) {
   };
   return `<a class="skip button-sm" href="#content">Skip to content</a><header class="site-header"><div class="navbar">${brand}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button><nav id="menu" class="menu" aria-label="Main">${link('/', 'Planner')}</nav></div></header>`;
 }
-// The main menu shows only the planner. The blog and community stay reachable from the footer.
+// The main menu and footer leave out the blog and community. Those pages still build and keep their direct addresses.
 // One footer for every page. The analytics settings button is added to its nav.
 const column = (title, links) => `<div class="footer-col"><p class="title-4">${title}</p>${links.map(([href, name]) => `<a class="body-6" href="${href}">${name}</a>`).join('')}</div>`;
-const footer = `<footer class="footer"><div class="wrap footer-grid"><div class="footer-brand">${brand}<p class="body-6 muted">Compare car trips, a rental truck and a later move before your next storage bill.</p></div>${column('Plan', [['/#planner', 'Move-out planner'], ['/#near-you', 'Find places near you'], ['/#tips', 'Advice'], ['/method/', 'How it works']])}${column('Learn', [['/guides/', 'Guides'], ['/resources/', 'Free resources'], ...(blog.length ? [['/blog/', 'Blog']] : []), ['/community/', 'Community']])}</div><div class="wrap footer-base"><p class="caption-2 muted">Estimates in US dollars. Confirm your rental terms and final bill with the facility.</p><nav aria-label="Footer"><a class="body-5" href="/about/">About and contact</a><a class="body-5" href="/privacy/">Privacy</a><a class="body-5" href="/terms/">Terms</a></nav></div></footer>`;
+const footer = `<footer class="footer"><div class="wrap footer-grid"><div class="footer-brand">${brand}<p class="body-6 muted">Compare car trips, a rental truck and a later move before your next storage bill.</p></div>${column('Plan', [['/#planner', 'Move-out planner'], ['/#near-you', 'Find places near you'], ['/#tips', 'Advice'], ['/method/', 'How it works']])}${column('Learn', [['/guides/', 'Guides'], ['/resources/', 'Free resources']])}</div><div class="wrap footer-base"><p class="caption-2 muted">Estimates in US dollars. Confirm your rental terms and final bill with the facility.</p><nav aria-label="Footer"><a class="body-5" href="/about/">About and contact</a><a class="body-5" href="/privacy/">Privacy</a><a class="body-5" href="/terms/">Terms</a></nav></div></footer>`;
 {
   const home = resolve(output, 'index.html');
   const html = await readFile(home, 'utf8');
@@ -105,8 +105,11 @@ for (const page of pages) {
   await writeFile(resolve(folder, 'index.html'), html);
 }
 const listed = pages.filter(page => !page.draft);
+// Date of the last content change to site/index.html. Update it when the homepage text changes.
+const homeLastmod = '2026-12-15';
 const urls = ['https://clearunitplan.com/', ...listed.map(page => 'https://clearunitplan.com/' + page.path + '/')];
-await writeFile(resolve(output, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map((url, index) => '<url><loc>' + url + '</loc>' + (listed[index - 1]?.lastmod ? '<lastmod>' + listed[index - 1].lastmod + '</lastmod>' : '') + '</url>').join('') + '</urlset>\n');
+const lastmods = [homeLastmod, ...listed.map(page => page.lastmod)];
+await writeFile(resolve(output, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map((url, index) => '<url><loc>' + url + '</loc>' + (lastmods[index] ? '<lastmod>' + lastmods[index] + '</lastmod>' : '') + '</url>').join('') + '</urlset>\n');
 await writeFile(resolve(output, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://clearunitplan.com/sitemap.xml\n');
 await writeFile(resolve(output, '.nojekyll'), '');
 await writeFile(resolve(output, 'CNAME'), 'clearunitplan.com\n');

@@ -1,6 +1,6 @@
 ---
 title: How to cancel a Public Storage unit
-description: Give notice, empty the unit before your due date, remove your lock and confirm the account. A checklist for US renters.
+description: Give at least 7 days of notice, empty the unit before your due date, remove your lock and confirm the account is closed. A checklist for US renters.
 date: 2026-12-05
 draft: false
 ---
