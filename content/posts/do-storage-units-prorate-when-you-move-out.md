@@ -24,7 +24,7 @@ The difference between the last two is about $98. These figures leave out fees, 
 Checked December 5, 2026. Rules can differ by location and agreement.
 
 - **Public Storage** asks for at least seven days' notice before you move out. Its [move-out help page](https://help.publicstorage.com/rent-a-unit/rental-faqs/zzz-Vacating_Your_Storage_Unit_(Moving_Out)) says moving out on or after your due date triggers a full month's charge.
-- **StorageMart** says its standard notice is 15 calendar days. We did not find a statement about proration on its [billing questions page](https://assets.storage-mart.com/self-storage/faqs/billing), so ask your location.
+- **StorageMart** says its standard notice is 15 calendar days. We did not find a statement about proration on its [billing questions page](https://www.storage-mart.com/self-storage/faqs/billing), so ask your location.
 
 ## Notice is a separate rule
 
