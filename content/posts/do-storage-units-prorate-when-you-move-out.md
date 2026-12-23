@@ -1,11 +1,12 @@
 ---
 title: Do storage units prorate rent when you move out?
-description: Many storage units charge a full month even if you leave early. How Public Storage handles it and how to check your own rental before you pick a date.
+description: Often not. Public Storage and U-Haul charge the full month, while Morningstar refunds unused days if you leave by the 15th. See what six companies say.
 date: 2026-12-05
+updated: 2026-12-23
 draft: false
 ---
 
-Do not assume so. Whether you get money back for unused days depends on the company and your rental agreement. Public Storage, for example, says it does not prorate the monthly charge if you move out on or after your rent due date. Find your own rule before you choose a moving day.
+Often not. Public Storage and U-Haul say they do not prorate storage rent when you leave partway through a month. Morningstar refunds unused days if you give 10 days of notice and leave by the 15th. At other companies it depends on your facility or your rental agreement, so find your own rule before you choose a moving day.
 
 ## Why one day can cost a month
 
@@ -19,12 +20,31 @@ Here is an example with made-up numbers. Your rent is $145 and renews on Decembe
 
 The difference between the last two is about $98. These figures leave out fees, notice periods and deposits.
 
-## What two companies publish
+## What six companies publish
 
-Checked December 5, 2026. Rules can differ by location and agreement.
+These are the companies' own published statements, with the date each was checked. Rules can differ by location and agreement.
 
-- **Public Storage** asks for at least seven days' notice before you move out. Its [move-out help page](https://help.publicstorage.com/rent-a-unit/rental-faqs/zzz-Vacating_Your_Storage_Unit_(Moving_Out)) says moving out on or after your due date triggers a full month's charge.
-- **StorageMart** says its standard notice is 15 calendar days. We did not find a statement about proration on its [billing questions page](https://www.storage-mart.com/self-storage/faqs/billing), so ask your location.
+### Does Public Storage prorate rent?
+
+No. If you move out on or after your due date, you pay for the full month. Its [move-out article](https://www.publicstorage.com/blog/storage-tips/cancelling-public-storage-a-step-by-step-process.html) gives this example: rent is due on the 15th, you finish on the 16th, and the full monthly charge applies. Checked December 23, 2026.
+
+### Does U-Haul prorate storage rent?
+
+No. U-Haul says storage rent is not prorated. A payment covers you until the next due date, and leaving early in that month brings no refund. See its [self-storage FAQ](https://www.uhaul.com/FrequentlyAskedQuestions/Self-Storage/?categoryId=203). Checked December 8, 2026.
+
+### Does Extra Space prorate the last month?
+
+It depends on the facility. The corporate FAQ sets no single rule. At least one [facility page](https://www.extraspace.com/storage/facilities/us/new_york/valley_stream/) says the last month is prorated if you tell the manager before you leave. Checked December 9, 2026.
+
+### Does Morningstar prorate?
+
+Yes, with two conditions: give 10 days of notice and leave by the 15th of the month. Then it refunds unused time. See its [short-term storage page](https://www.morningstarstorage.com/temporary-storage). Checked December 23, 2026.
+
+### What about CubeSmart and StorageMart?
+
+Neither FAQ we read says how the last month is billed. [StorageMart](https://www.storage-mart.com/self-storage/faqs/general) leases renew on the 1st, and it asks for 15 days of notice. Ask your store before you pick a date. CubeSmart checked December 8, StorageMart December 20, 2026.
+
+If your facility was part of NSA, its due date is moving to the 1st and your next bill may cover a partial month. See [what changes when NSA storage becomes Public Storage](/guides/nsa-storage-now-public-storage/).
 
 ## Notice is a separate rule
 

@@ -2,16 +2,21 @@
 title: How to cancel a Public Storage unit
 description: Give at least 7 days of notice, empty the unit before your due date, remove your lock and confirm the account is closed. A checklist for US renters.
 date: 2026-12-05
+updated: 2026-12-23
 draft: false
 ---
 
 Tell Public Storage at least seven days before you plan to leave, finish emptying the unit before your next rent due date, remove your lock, then check your account. Moving out on or after the due date means paying for the full month.
 
-Clear Unit Plan is independent and is not part of Public Storage. These steps come from its published pages, checked December 5, 2026. Your rental agreement and location can differ.
+Clear Unit Plan is independent and is not part of Public Storage. These steps come from its published pages, checked December 23, 2026. Your rental agreement and location can differ.
 
 ## 1. Check your next due date
 
 Rentals are month-to-month. Find your due date in your account or agreement before you book help or a truck. If you move out on or after that date, you are charged for the whole month, with no proration for unused days.
+
+**Does Public Storage prorate rent?** No. Its own example: rent is due on the 15th, you finish on the 16th, and you pay the full month.
+
+**Was your facility run by NSA, iStorage or SecurCare?** Your due date is moving to the 1st. Read [what changes when NSA storage becomes Public Storage](/guides/nsa-storage-now-public-storage/) first.
 
 ## 2. Give notice
 
