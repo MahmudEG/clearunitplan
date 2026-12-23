@@ -1,27 +1,11 @@
 // Form, results and letter for the rent increase calculator. Entries stay in this page.
 import {compareIncrease, letter} from './rent-increase.js?v=20261223-rent1';
+import {cash, span, tile, connectForm} from './calc-form.js?v=20261223-calc1';
 
-const form = document.getElementById('rent-form');
-const error = document.getElementById('rent-error');
-const results = document.getElementById('rent-results');
 const content = document.getElementById('rent-content');
-const status = document.getElementById('rent-status');
 const template = document.getElementById('rent-letter');
-let shown = false;
-
-const cash = cents => new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', minimumFractionDigits:cents % 100 ? 2 : 0}).format(cents / 100);
-const span = months => months === 1 ? '1 month' : `${months} months`;
 const name = option => ({stay:'Stay at the new rent', negotiated:`Stay, if they agree to ${cash(option.monthlyCents ?? 0)}`, switching:'Switch units', leaving:'Move out'})[option.key];
 const short = {stay:'Stay', negotiated:'Negotiate', switching:'Switch', leaving:'Move out'};
-
-// An unticked choice is hidden and disabled, so its fields are neither required nor counted.
-function syncChoices() {
-  for (const box of form.querySelectorAll('[data-choice]')) {
-    const fields = document.getElementById(box.getAttribute('aria-controls'));
-    fields.hidden = !box.checked;
-    fields.disabled = !box.checked;
-  }
-}
 
 function headline(result) {
   const {bestKeep, months, stay, switching, leaving, negotiated} = result;
@@ -74,7 +58,6 @@ function render(result) {
   const options = [result.stay, result.negotiated, result.switching, result.leaving].filter(Boolean);
   const max = Math.max(1, ...options.map(option => option.totalCents));
   const {title, lines} = headline(result);
-  const tile = (label, [value, note, tone]) => `<div class="kpi ${tone}"><p class="caption-2 muted">${label}</p><p class="kpi-value">${value}</p><p class="caption-2">${note}</p></div>`;
   const isBest = option => Boolean(result.switching) && result.bestKeep.keys.includes(option.key);
   const against = option => option.key === 'stay' ? 'Baseline'
     : option.totalCents === result.stay.totalCents ? 'Same'
@@ -104,58 +87,12 @@ function render(result) {
   });
 }
 
-function compute({live = false} = {}) {
-  error.textContent = '';
-  try {
-    const data = Object.fromEntries(new FormData(form));
-    render(compareIncrease({...data, compareSwitch:form.elements.compareSwitch.checked, compareLeave:form.elements.compareLeave.checked}));
-    results.hidden = false;
-    results.classList.remove('is-stale');
-    shown = true;
-    status.textContent = live ? 'Updated with your changes.' : '';
-    if (!live) {
-      const title = document.getElementById('rent-title');
-      title.focus({preventScroll:true});
-      results.scrollIntoView({block:'start'});
-    }
-  } catch (exception) {
-    if (live) stale(exception.message);
-    else { clear(); error.textContent = exception.message; }
-  }
-}
-function stale(reason) {
-  results.classList.add('is-stale');
-  status.textContent = `${reason} The result below is from your last complete entries.`;
-}
-function clear() {
-  shown = false;
-  results.hidden = true;
-  status.textContent = '';
-  error.textContent = '';
-  template.textContent = letter();
-}
-
-form.addEventListener('submit', event => { event.preventDefault(); compute(); });
-let timer = null;
-form.addEventListener('input', () => {
-  syncChoices();
-  if (!shown) return;
-  clearTimeout(timer);
-  timer = setTimeout(() => {
-    if (!shown) return;
-    if (form.checkValidity()) compute({live:true});
-    else stale('Finish the entries to update.');
-  }, 350);
+connectForm({
+  prefix:'rent',
+  render(form) {
+    render(compareIncrease({...Object.fromEntries(new FormData(form)), compareSwitch:form.elements.compareSwitch.checked, compareLeave:form.elements.compareLeave.checked}));
+  },
+  onClear() { template.textContent = letter(); },
+  example:{current:'120', next:'165', months:'12', bills:'1', ask:'135', compareSwitch:true, switchRent:'125', switchCost:'140', compareLeave:true, leaveCost:'220', replaceCost:'0'}
 });
-form.addEventListener('reset', () => { clear(); setTimeout(syncChoices, 0); });
-document.getElementById('rent-example').addEventListener('click', () => {
-  const example = {current:'120', next:'165', months:'12', bills:'1', ask:'135', switchRent:'125', switchCost:'140', leaveCost:'220', replaceCost:'0'};
-  form.elements.compareSwitch.checked = form.elements.compareLeave.checked = true;
-  syncChoices();
-  for (const [name, value] of Object.entries(example)) form.elements[name].value = value;
-  compute();
-});
-window.addEventListener('pageshow', syncChoices);
-syncChoices();
-form.hidden = false;
 document.getElementById('rent-copy').hidden = false;
