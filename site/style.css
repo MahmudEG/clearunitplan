@@ -741,3 +741,24 @@ a.forum-card:hover{background:var(--mint);border-color:var(--green)}
 .mode-switch .chip{flex:1}
 .mode-note{margin:var(--s100) 0 0}
 #plan-form[data-mode="basic"] [data-advanced]{display:none}
+/* Rent increase calculator */
+.article .rent-form{display:grid;gap:var(--s300);margin-block:var(--s300)}
+.article .rent-form fieldset{border:0;margin:0;padding:0 0 var(--s300);min-width:0;border-bottom:1px solid var(--line)}
+.rent-form legend{margin-bottom:var(--s100)}
+.rent-form .service-fields{margin:var(--s200) 0 0;clear:both}
+.article .rent-form .rent-part{padding:0;border:0}
+.rent-form .check{margin-top:0}
+.rent-error{color:var(--error);background:var(--error-soft);border:1px solid var(--error);border-radius:8px;padding:var(--s100) var(--s200);margin:0}
+.rent-error:empty{padding:0;border:0}
+.article .rent-status:empty{margin:0}
+.article .rent-results{margin-block:var(--s300);scroll-margin-top:var(--s900)}
+.article .rent-results h2{font-size:24px;line-height:32px;outline-offset:4px}
+.article .rent-results .result-summary p{margin:0}
+.article .rent-results .cost-chart{margin-inline:0}
+.article .rent-results .cost-chart ul{padding:0}
+.article .rent-results .chart-legend li{margin:0}
+.article .rent-results .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.article .rent-results .plan-table tr.best{background:var(--mint)}
+@media(max-width:420px){.article .rent-results .kpi{padding:var(--s100)}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.article .rent-form legend.sr-only{float:none;margin:0;width:1px}
