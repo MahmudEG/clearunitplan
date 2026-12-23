@@ -23,7 +23,7 @@ GitHub may delay scheduled jobs. Scheduled workflows in inactive public reposito
 
 ## Launch status and remaining work
 
-The repository contains the working prototype, eight supporting pages, calculation checks, source checks and a manual deployment workflow. Publication, DNS, Google account setup and demand validation remain separate steps. No revenue or visitor data is connected yet. No ads are active.
+The site is live at [clearunitplan.com](https://clearunitplan.com/) and deploys to GitHub Pages on every update to main. It includes the calculator, guides, resources and a blog. No ads are active and no referral links are switched on.
 
 Read [LAUNCH.md](LAUNCH.md) for domain and publishing steps. The source and generated site can also deploy to Cloudflare Pages using build command `npm run build` and output directory `dist`.
 
@@ -31,7 +31,7 @@ Read [LAUNCH.md](LAUNCH.md) for domain and publishing steps. The source and gene
 
 Before adding AdSense, verify the selected host permits the intended business, complete site approval, obtain the real publisher ID and configure the required consent/privacy disclosures. GitHub Pages limits running an online business and permits some monetization. Its terms do not explicitly approve this particular business model. Use the current deployment as a prototype until production hosting is resolved.
 
-The current site has no AdSense or analytics scripts. The privacy page reflects that. Ad activation must update the page and use actual account values. Use Search Console for search discovery. Connecting automated search and earnings reports requires separately authorized account access. Visitor completion tracking has not been configured.
+Google Analytics 4 and Tag Manager load only after a visitor allows analytics in the footer settings. Events record calculator starts, completed comparisons and result prints, never costs, dates or results. `site/ads.txt` declares the AdSense publisher, but no ad code is on the site. Turning ads on must also update the privacy page and consent settings. Use Search Console for search discovery. Connecting automated search and earnings reports requires separately authorized account access.
 
 ## Weekly owner routine
 

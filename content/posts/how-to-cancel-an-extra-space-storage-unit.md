@@ -2,6 +2,7 @@
 title: How to cancel an Extra Space Storage unit
 description: Extra Space asks for 15 days of written notice or 10 days of verbal notice. Then empty the unit, remove your lock and have the manager inspect it.
 date: 2026-12-09
+updated: 2026-12-23
 draft: false
 ---
 
@@ -32,6 +33,16 @@ Written notice takes longer, but it leaves a record. If you call, write down the
 - Will my last month be prorated, and what will my final amount be?
 - When do I need to be out to avoid the next charge?
 - When can the manager inspect the unit?
+
+### What to write in your notice to vacate
+
+Keep it short and include the facts the manager needs. For example:
+
+> I am giving written notice that I will move out of unit [number] at [facility address] on [date]. Today is [date], which is at least 15 days before that. Please confirm my final rental date, the final amount I will owe, and a time for the inspection. [Name, phone, email]
+
+Ask the facility which address or email it accepts for written notice, and keep a copy. A longer version is on our [notice letter page](/resources/facility-message/).
+
+### Check the notice against your bill
 
 If your next payment date falls inside the notice period, you may owe that payment. Compare the notice end date with your billing date before you book transport.
 

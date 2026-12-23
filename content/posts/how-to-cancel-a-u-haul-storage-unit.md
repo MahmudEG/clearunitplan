@@ -2,6 +2,7 @@
 title: How to cancel a U-Haul storage unit
 description: U-Haul usually needs no notice but does not prorate. Empty and clean the unit, take your lock, then report your move-out online or in person.
 date: 2026-12-08
+updated: 2026-12-23
 draft: false
 ---
 
@@ -33,6 +34,24 @@ Do not just leave. U-Haul says you will keep being charged until you complete mo
 ## 5. Confirm it is closed
 
 Check that the account shows the unit as vacated and that no charge is coming. If you set up auto pay, make sure it stops, and watch your next card or bank statement. Keep your photos and a note of when you moved out.
+
+## Common questions
+
+### Does U-Haul prorate storage rent?
+
+No. If you paid on the 15th and leave on the 20th, the rest of that month is not refunded. Finish before your next due date to avoid paying for another month.
+
+### Do I have to give U-Haul notice?
+
+Usually not. U-Haul says advance notice is usually not needed. You still have to report the move-out, because charges continue until you do.
+
+### Is emptying the unit enough to cancel?
+
+No. The unit must be empty and clean, your lock must be off, and the move-out must be reported online or at the facility.
+
+### What if I still owe a balance?
+
+The online move-out needs a zero balance. If you owe rent or a fee, talk to the facility before your last day. Our guide on [storage late fees](/guides/storage-unit-late-fees/) shows what some states allow.
 
 ## Need less space instead?
 

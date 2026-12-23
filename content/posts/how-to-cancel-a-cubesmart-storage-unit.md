@@ -2,6 +2,7 @@
 title: How to cancel a CubeSmart storage unit
 description: CubeSmart says advance notice is appreciated but not required. Check your agreement for billing, empty the unit, and confirm with your store.
 date: 2026-12-08
+updated: 2026-12-23
 draft: false
 ---
 
@@ -46,6 +47,13 @@ Check your balance in the online Customer Center or the CubeSmart app. If you us
 ## If you cannot finish before the next payment
 
 Work out whether paying one more month would let you use a cheaper way to move. See [whether one more month pays off](/guides/another-month/), or enter your own dates in the [calculator](/#planner).
+
+## If you are behind on rent
+
+Check your CubeSmart rental agreement for the late fee, any grace period and when access stops. We have not confirmed these from CubeSmart's own pages, so ask your store too. Speak to the store manager about the balance and ask for the total in writing before you set a move-out date.
+
+Some states limit late fees, and Maine gives you 3 days after the due date before one can apply. See [storage unit late fees and grace periods](/guides/storage-unit-late-fees/).
+
 ## Sources
 
 - [CubeSmart self-storage FAQs: move-out notice, leases, bill payment and the mobile app](https://www.cubesmart.com/about-us/frequently-asked-questions/)
