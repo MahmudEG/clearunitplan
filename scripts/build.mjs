@@ -36,7 +36,7 @@ for (const page of pages) {
   // Guides and posts point readers to the forum once it is open.
   if (/^(guides|blog)\//.test(page.path) || page.path === 'find-services') page.body += communityPrompt(community);
 }
-const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="/style.css?v=20261210-dash4"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)"><script type="module" src="/ui.js"></script><script type="module" src="/analytics.js?v=20261125-settings1"></script>`;
+const fonts = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&amp;display=swap"><link rel="stylesheet" href="/style.css?v=20261223-rent1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#181818" media="(prefers-color-scheme: dark)"><script type="module" src="/ui.js"></script><script type="module" src="/analytics.js?v=20261125-settings1"></script>`;
 const brand = `<a class="brand title-3" href="/"><img src="/favicon.svg" alt="" width="24" height="24">Clear Unit Plan</a>`;
 function header(path) {
   const link = (href, name) => {
@@ -106,7 +106,7 @@ for (const page of pages) {
 }
 const listed = pages.filter(page => !page.draft);
 // Date of the last content change to site/index.html. Update it when the homepage text changes.
-const homeLastmod = '2026-12-15';
+const homeLastmod = '2026-12-23';
 const urls = ['https://clearunitplan.com/', ...listed.map(page => 'https://clearunitplan.com/' + page.path + '/')];
 const lastmods = [homeLastmod, ...listed.map(page => page.lastmod)];
 await writeFile(resolve(output, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map((url, index) => '<url><loc>' + url + '</loc>' + (lastmods[index] ? '<lastmod>' + lastmods[index] + '</lastmod>' : '') + '</url>').join('') + '</urlset>\n');

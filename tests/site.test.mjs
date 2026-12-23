@@ -11,7 +11,7 @@ test('build emits linked pages, sitemap and canonical domain without ad placehol
   const blogCount = posts ? posts + 1 : 0;
   const files = await readdir('dist', {recursive:true});
   const htmlFiles = files.filter(file => file.endsWith('.html'));
-  assert.equal(htmlFiles.length, 18 + blogCount);
+  assert.equal(htmlFiles.length, 19 + blogCount);
   for (const file of htmlFiles) {
     const html = await readFile(resolve('dist',file),'utf8');
     assert.ok(html.includes('<html lang='));
@@ -28,7 +28,7 @@ test('build emits linked pages, sitemap and canonical domain without ad placehol
     }
   }
   assert.equal((await readFile('dist/CNAME','utf8')).trim(), 'clearunitplan.com');
-  assert.equal((await readFile('dist/sitemap.xml','utf8')).match(/<loc>/g).length, 16 + blogCount);
+  assert.equal((await readFile('dist/sitemap.xml','utf8')).match(/<loc>/g).length, 17 + blogCount);
   const homepage = await readFile('dist/index.html', 'utf8');
   // One form with one submit button. The place box sits in it but has its own button.
   assert.deepEqual(homepage.match(/<button\b[^>]*type="submit"[^>]*>/g), [
