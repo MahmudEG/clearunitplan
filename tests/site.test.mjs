@@ -82,6 +82,22 @@ test('pages carry valid structured data and related links', async () => {
   assert.equal((sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length, (sitemap.match(/<loc>/g) || []).length, 'every sitemap URL has a lastmod date');
 });
 
+test('the build carries the Cloudflare hosting files', async () => {
+  execFileSync(process.execPath, ['scripts/build.mjs']);
+  const config = JSON.parse((await readFile('wrangler.jsonc', 'utf8')).replace(/^\s*\/\/.*$/gm, ''));
+  assert.deepEqual(config.assets, {directory:'./dist', html_handling:'auto-trailing-slash', not_found_handling:'404-page'});
+  await stat('dist/404.html');
+  // Every page keeps its permanent redirect from the address without a slash.
+  const redirects = (await readFile('dist/_redirects', 'utf8')).trim().split('\n');
+  const paths = [...(await readFile('dist/sitemap.xml', 'utf8')).matchAll(/<loc>https:\/\/clearunitplan\.com(\/[^<]+)\/<\/loc>/g)].map(match => match[1]);
+  assert.ok(paths.length > 20);
+  for (const path of [...paths, '/community']) assert.ok(redirects.includes(`${path} ${path}/ 301`), path);
+  const headers = await readFile('dist/_headers', 'utf8');
+  assert.match(headers, /^\/\*\n  Strict-Transport-Security: max-age=\d+$/m);
+  assert.match(headers, /workers\.dev\/\*\n  X-Robots-Tag: noindex/);
+  assert.match(await readFile('dist/.assetsignore', 'utf8'), /^CNAME$/m);
+});
+
 test('the committed site shows no provider and no paid link', async () => {
   execFileSync(process.execPath, ['scripts/build.mjs']);
   const html = await readFile('dist/find-services/index.html', 'utf8');

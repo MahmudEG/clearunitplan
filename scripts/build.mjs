@@ -111,6 +111,8 @@ const urls = ['https://clearunitplan.com/', ...listed.map(page => 'https://clear
 const lastmods = [homeLastmod, ...listed.map(page => page.lastmod)];
 await writeFile(resolve(output, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map((url, index) => '<url><loc>' + url + '</loc>' + (lastmods[index] ? '<lastmod>' + lastmods[index] + '</lastmod>' : '') + '</url>').join('') + '</urlset>\n');
 await writeFile(resolve(output, 'robots.txt'), 'User-agent: *\nAllow: /\nSitemap: https://clearunitplan.com/sitemap.xml\n');
+// Permanent redirects to the address with a slash, as GitHub Pages does. Cloudflare would otherwise use temporary ones.
+await writeFile(resolve(output, '_redirects'), pages.map(page => `/${page.path} /${page.path}/ 301\n`).join('') + '/index.html / 301\n');
 await writeFile(resolve(output, '.nojekyll'), '');
 await writeFile(resolve(output, 'CNAME'), 'clearunitplan.com\n');
 await writeFile(resolve(output, '404.html'), `<!doctype html><html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | Clear Unit Plan</title>${fonts}</head><body>${header('404')}<main id="content" class="article wrap"><h1 class="heading-2">We could not find that page</h1><p class="lead">The address may be mistyped or the page may have moved.</p><p><a class="button button-md" href="/">Go to the calculator</a></p></main>${footer}</body></html>`);
