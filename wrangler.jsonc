@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers settings for a static site. There is no Worker script: every request is a file from dist/.
+  // GitHub-connected builds run "npm run build" and then "npx wrangler@4 deploy".
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "clearunitplan",
+  "compatibility_date": "2026-12-24",
+  "send_metrics": false,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

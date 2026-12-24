@@ -1,0 +1,10 @@
+# Response headers on Cloudflare. GitHub Pages ignores this file.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Keep the workers.dev copy out of search results.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
